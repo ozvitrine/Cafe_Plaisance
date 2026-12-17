@@ -245,7 +245,7 @@ h1,h2,h3{font-weight:400}
 .s-note{margin-top:22px;font-size:.82rem;opacity:.6}
 @media(max-width:760px){.s-board{grid-template-columns:1fr}.s-board .r{border-left:0;border-top:3px solid #2a2a2a}}
 @media (prefers-reduced-motion:reduce){.s-board .lab::before{animation:none}}
-
+.bloom{height:500vh}
 </style>
 </head>
 <body>
@@ -484,7 +484,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   let bulbs=[],plants=[],bricks=[];
   window.setupScene=()=>{seed=31;bulbs=[];plants=[];bricks=[];
     const n=W<900?9:16;
-    for(let i=0;i<n;i++){const x=W*(.36+.62*(i+.5)/n)+(rnd()-.5)*W*.03;bulbs.push({x,len:H*(.18+rnd()*.32),t:.05+(i/n)*.55+rnd()*.08,ph:rnd()*6.3})}
+    for(let i=0;i<n;i++){const x=W*(.36+.62*(i+.5)/n)+(rnd()-.5)*W*.03;bulbs.push({x,len:H*(.18+rnd()*.32),t:.06+rnd()*.62,ph:rnd()*6.3})}
+    bulbs.forEach(b=>{b.vine=rnd()<.65?{t:.04+rnd()*.5,lv:Array.from({length:7+Math.floor(rnd()*8)},()=>({f:.12+rnd()*.85,s:rnd(),side:rnd()<.5?-1:1,d:rnd()*.25}))}:null});
     for(let i=0;i<(W<900?4:7);i++){plants.push({x:W*(.4+.56*rnd()),len:H*(.12+rnd()*.14),t:.15+rnd()*.5,ph:rnd()*6.3,leaves:Array.from({length:14},()=>({a:rnd(),s:rnd()}))})}
     const bw=W*(W<900?.07:.04),bh=H*.03,bx0=W*(W<900?.5:.6);for(let r=0;r*bh<H;r++)for(let c=0;bx0+c*bw<W;c++)bricks.push({x:bx0+c*bw+(r%2?bw/2:0),y:r*bh,w:bw-3,h:bh-3,k:rnd()});
   };
@@ -534,6 +535,10 @@ document.addEventListener("DOMContentLoaded",()=>{
       cx.fillStyle="#3b2d22";cx.beginPath();cx.ellipse(x,pl.len,W*.018,H*.022,0,0,Math.PI);cx.fill();
       pl.leaves.forEach((l,k)=>{const d=gr*H*.18*l.a,lx=x+(l.s-.5)*W*.05*(.5+d/(H*.18)),ly=pl.len+d;cx.fillStyle=`rgba(${70+l.s*40},${110+l.s*50},${50},${.5+.5*lit})`;cx.beginPath();cx.ellipse(lx,ly,W*.006+3,H*.009+2,l.s*3,0,7);cx.fill()})});
     // ampoules à filament
+    // feuillage qui pousse le long des fils de certaines lampes
+    bulbs.forEach(b=>{if(!b.vine)return;const g=clamp((p-b.vine.t)/.35);if(g<=0)return;const sw=Math.sin(t/1400+b.ph)*W*.004,x=b.x+sw,y=b.len,r=Math.max(7,W*.008),top=y-r*1.6;
+      b.vine.lv.forEach(l=>{const a=clamp((g-l.d)/(l.f+.05));if(a<=0||l.f>g+.1)return;const ly=top*l.f,lx=b.x+(x-b.x)*l.f,w=(W*.007+3)*a,hh=(H*.011+3)*a,ang=l.side*(.7+l.s*.6)+Math.sin(t/1700+l.s*6)*.08;
+        cx.save();cx.translate(lx,ly);cx.rotate(ang);cx.fillStyle=`rgba(${60+l.s*45},${105+l.s*55},${45+l.s*15},${(.55+.45*lit)*a})`;cx.beginPath();cx.ellipse(l.side*w*.9,0,w,hh*.55,0,0,7);cx.fill();cx.restore()})});
     bulbs.forEach(b=>{const on=clamp((p-b.t)/.06),sw=Math.sin(t/1400+b.ph)*W*.004,x=b.x+sw,y=b.len,r=Math.max(7,W*.008);
       cx.strokeStyle="rgba(10,8,6,.95)";cx.lineWidth=1.4;cx.beginPath();cx.moveTo(b.x,0);cx.lineTo(x,y-r*1.6);cx.stroke();
       cx.fillStyle="#1a1410";cx.fillRect(x-r*.45,y-r*1.7,r*.9,r*.6);
