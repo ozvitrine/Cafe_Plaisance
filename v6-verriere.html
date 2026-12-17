@@ -169,7 +169,8 @@ h1,h2,h3{font-weight:400}
  border:3px solid #c9b48a;outline:6px solid #1c2f2b;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
 .sign::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.s-le{font-size:clamp(1.4rem,3vw,2.4rem);line-height:1;text-align:left;margin-left:8%}
+.s-title{display:inline-block;text-align:left}
+.s-le{font-size:clamp(1.4rem,3vw,2.4rem);line-height:1;text-align:left;margin:0 0 -.1em .06em}
 .s-name{font-size:clamp(2.2rem,7vw,5.6rem);font-size:9.4cqi;line-height:.95;letter-spacing:.02em;white-space:nowrap;text-shadow:2px 3px 0 rgba(0,0,0,.35)}
 .s-sub{font-size:clamp(1.1rem,2.6vw,2rem);letter-spacing:.18em;margin-top:6px}
 .s-addr{font-size:clamp(1.2rem,3vw,2.3rem);margin-top:8px;color:#f6e9c8}
@@ -222,7 +223,7 @@ h1,h2,h3{font-weight:400}
 <main>
 <section class="bloom" id="bloom" aria-label="Animation d'accueil au défilement">
  <div class="stage"><canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
-  <div class="beat beat1"><div class="sign"><span class="s-beer">Beer</span><span class="s-liq">Liqueur</span><p class="s-le">Le</p><p class="s-name">PLAISANCE</p><p class="s-sub">Bar · Brasserie</p><p class="s-addr">203 rue d'Alésia</p><p class="s-ev">Pour tout événement</p><span class="s-time">Time to drink</span></div></div>
+  <div class="beat beat1"><div class="sign"><span class="s-beer">Beer</span><span class="s-liq">Liqueur</span><div class="s-title"><p class="s-le">Le</p><p class="s-name">PLAISANCE</p></div><p class="s-sub">Bar · Brasserie</p><p class="s-addr">203 rue d'Alésia</p><p class="s-ev">Pour tout événement</p><span class="s-time">Time to drink</span></div></div>
   <div class="beat wrap" style="left:0;right:0"><p class="eyebrow">Sous la verrière</p><h1>Les ampoules <em>s'allument une à une.</em></h1></div>
   <div class="beat wrap" style="left:0;right:0"><p class="eyebrow">Banquette, bière du mois</p><p class="t">On s'installe, <em>et on reste.</em></p><div class="row"><button class="pill pill-a" data-resa>Réserver une table</button><a class="pill pill-l" href="#carte">Voir la carte</a></div></div>
   <div class="cue" id="cue">Faites défiler<span></span></div>
