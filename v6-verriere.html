@@ -149,13 +149,13 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 
 :root{--bg:#14110e;--bg2:#1c1712;--ink:#f3e9d8;--acc:#ffb347;--on-acc:#14110e;--acc2:#e0703f;--line:rgba(243,233,216,.14);--card:#201a14;--disp:"DM Serif Display",Georgia,serif;--hdr-bg:rgba(20,17,14,.9);--veil:linear-gradient(90deg,rgba(20,17,14,.85),rgba(20,17,14,.15) 55%,transparent 70%),linear-gradient(180deg,rgba(20,17,14,.35),transparent 30%,transparent 72%,rgba(20,17,14,.92));--panel:radial-gradient(circle at 50% 45%,transparent 0 30%,rgba(20,17,14,.85) 31%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23111'/%3E%3Cpath d='M0 20 L30 5 L60 25 L95 8 L120 22 M10 60 L40 45 L70 62 L100 40 L120 58 M0 95 L35 80 L65 100 L90 78 L120 96 M30 5 L40 45 L35 80 M60 25 L70 62 L65 100 M95 8 L100 40 L90 78' stroke='%23e8e2d4' stroke-width='3' fill='none'/%3E%3C/svg%3E") 0 0/90px 90px;--stroke:rgba(255,179,71,.35);--dlg-bg:#fff}
 h1,h2,h3{font-weight:400}
-.sign{position:relative;width:min(860px,92vw);padding:clamp(22px,4vw,46px) clamp(20px,5vw,70px);text-align:center;color:#efe3c4;font-family:"Rye","DM Serif Display",serif;
+.sign{position:relative;width:min(860px,92vw);container-type:inline-size;padding:clamp(22px,4vw,46px) clamp(20px,5vw,70px);text-align:center;color:#efe3c4;font-family:"Rye","DM Serif Display",serif;
  background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.08),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.35),transparent 55%),linear-gradient(160deg,#3f6f66,#2c534c 60%,#22433d);
  border:3px solid #c9b48a;outline:6px solid #1c2f2b;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
 .sign::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .s-le{font-size:clamp(1.4rem,3vw,2.4rem);line-height:1;text-align:left;margin-left:8%}
-.s-name{font-size:clamp(2.8rem,9vw,7.2rem);line-height:.95;letter-spacing:.04em;text-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.s-name{font-size:clamp(2.2rem,7vw,5.6rem);font-size:9.4cqi;line-height:.95;letter-spacing:.02em;white-space:nowrap;text-shadow:2px 3px 0 rgba(0,0,0,.35)}
 .s-sub{font-size:clamp(1.1rem,2.6vw,2rem);letter-spacing:.18em;margin-top:6px}
 .s-addr{font-size:clamp(1.2rem,3vw,2.3rem);margin-top:8px;color:#f6e9c8}
 .s-ev{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(.65rem,1.2vw,.9rem);letter-spacing:.4em;text-transform:uppercase;margin-top:12px;opacity:.85}
