@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Plaisance · L'ardoise du jour · Paris 14e</title>
+<meta name="description" content="Café Plaisance, bar-brasserie de quartier au 203 rue d'Alésia, Paris 14e : ouvert 7j/7 de 6 h 30 à 2 h, terrasse, happy hour dès 17 h, pizzas, burgers, grillades, matchs sur écrans, groupes jusqu'à 250 personnes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Café Plaisance","telephone":"+33145429233","servesCuisine":["Pizzas","Burgers","Grillades"],"openingHours":"Mo-Su 06:30-02:00","address":{"@type":"PostalAddress","streetAddress":"203 rue d'Alésia","postalCode":"75014","addressLocality":"Paris","addressCountry":"FR"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}a{color:inherit}button{font:inherit;cursor:pointer}[hidden]{display:none!important}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+.nav{display:flex;gap:28px;align-items:center;white-space:nowrap}.nav a{text-decoration:none}
+.burger{display:none;background:none;border:0;font-size:1.6rem;color:inherit}.mnav{display:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c0392b;margin-right:8px;vertical-align:middle}.dot.on{background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.open-badge{font-size:.78rem;font-weight:700;letter-spacing:.06em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:transparent;color:inherit;padding:10px 18px;border-radius:40px;font-weight:700;font-size:.85rem;transition:.25s}
+.tab.on,.tab:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.dish{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.dish b{display:block;font-size:1.05rem}.dish small{display:block;opacity:.7;font-size:.85rem}
+.dish .dots{flex:1}.dish .price{font-weight:800;color:var(--acc2,var(--acc));white-space:nowrap}
+#carte-list{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}
+.hours{width:100%;border-collapse:collapse}.hours td{padding:8px 0;border-bottom:1px solid var(--line)}.hours td+td{text-align:right}
+.hours tr.today td{font-weight:800;color:var(--acc2,var(--acc))}
+#moments{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mo{padding:24px;border:1px solid var(--line);border-radius:var(--rad,14px);position:relative}
+.mo.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.mo.now::after{content:"maintenant";position:absolute;top:-11px;right:14px;background:var(--acc);color:var(--on-acc);font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.mo-h{font-weight:800;opacity:.7;font-size:.85rem}.mo-ic{display:block;font-size:2rem;margin:8px 0}.mo h3{font-size:1.2rem;margin-bottom:6px}.mo p{opacity:.8;font-size:.92rem}
+#services{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+#services li{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+#services .s-n{display:block;font-size:.75rem;font-weight:800;color:var(--acc2,var(--acc));letter-spacing:.15em}
+#services b{display:block;font-size:1.15rem;margin:4px 0}#services small{opacity:.75}
+#maintenant{display:flex;flex-direction:column;gap:4px}
+#maintenant .m-k{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;opacity:.7}
+#maintenant .m-ic{font-size:2.4rem}#maintenant b{font-size:1.4rem}#maintenant p{opacity:.85}
+.map{width:100%;height:100%;min-height:340px;border:0}
+.credit{font-size:.8rem;opacity:.85}.credit a{text-decoration:underline}
+dialog{margin:auto;width:min(540px,94vw);padding:0;border:0;border-radius:var(--rad,14px);background:var(--dlg-bg,#fff);color:var(--dlg-ink,#1a1a1a)}
+dialog::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(4px)}
+.dlg{padding:32px;position:relative}.dlg h3{font-size:1.9rem;margin:4px 0 16px}
+.dlg .k{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--acc2,var(--acc))}
+.dlg label{display:grid;gap:5px;font-size:.82rem;font-weight:700;margin-top:12px}
+.dlg input,.dlg select,.dlg textarea{font:inherit;font-weight:400;padding:11px 13px;border:1px solid rgba(0,0,0,.18);border-radius:8px;background:#fff;color:#1a1a1a}
+.dlg .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlg .go{width:100%;margin-top:20px;padding:15px;border:0;border-radius:40px;background:var(--acc);color:var(--on-acc);font-weight:800;letter-spacing:.04em;text-decoration:none;display:block;text-align:center}
+.dlg .alt{width:100%;margin-top:10px;padding:13px;border:1px solid rgba(0,0,0,.2);border-radius:40px;background:none;display:block;text-align:center;text-decoration:none;font-weight:700}
+.dlg pre{white-space:pre-wrap;font:inherit;font-size:.92rem;background:rgba(0,0,0,.04);padding:14px;border-radius:8px;margin-top:10px}
+.dlg .x{position:absolute;right:14px;top:10px;font-size:1.7rem;background:none;border:0;opacity:.6}
+.dlg .err{color:#c0392b;font-size:.85rem;margin-top:10px}
+.dlg .hint{font-size:.78rem;opacity:.65;text-align:center;margin-top:10px}
+.callbar{display:none}
+@media(max-width:900px){.nav{display:none}.burger{display:block}
+ .mnav.open{display:flex;flex-direction:column;gap:16px;padding:20px 4vw;position:fixed;left:0;right:0;top:var(--hdr,70px);z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
+ #carte-list,#moments,#services{grid-template-columns:1fr}.dlg .two{grid-template-columns:1fr}
+ .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45}
+ .callbar a,.callbar button{padding:16px;text-align:center;font-weight:800;text-decoration:none;border:0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+ .callbar a{background:var(--ink);color:var(--bg)}.callbar button{background:var(--acc);color:var(--on-acc)}
+ body{padding-bottom:56px}}
+
+.ci{list-style:none;display:grid;gap:14px}.ci li{display:grid;gap:2px}.ci b{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2,var(--acc))}.ci a{font-weight:700}
+:root{--bg:#1f2523;--ink:#efeee8;--acc:#f2d16b;--on-acc:#1f2523;--acc2:#f2d16b;--line:rgba(239,238,232,.2);--hdr:84px;--rad:6px;--dlg-bg:#f6f3ec}
+body{font-family:"Kalam",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:1.05rem;
+ background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.05),transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(255,255,255,.04),transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"Caveat",cursive;font-weight:700;line-height:1}
+header{position:sticky;top:0;z-index:50;background:rgba(31,37,35,.95);border-bottom:2px dashed var(--line)}
+header .in{height:84px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Caveat",cursive;font-size:2.2rem;text-decoration:none}.logo span{color:var(--acc)}
+.nav a,.nav button{font-size:1.05rem}.nav a:hover{color:var(--acc)}
+.nav-cta{background:none;border:2px solid var(--acc);color:var(--acc);padding:6px 16px;border-radius:30px 8px 30px 8px}
+section{padding:90px 0}
+.hero{padding:70px 0 80px;text-align:center}
+.hero .open-badge{display:inline-block;border:2px dashed var(--line);padding:6px 14px;border-radius:20px}
+.hero h1{font-size:clamp(3.6rem,11vw,8.5rem);margin:20px 0 10px;transform:rotate(-2deg)}
+.hero h1 span{color:var(--acc)}
+.hero .sub{font-size:1.4rem;max-width:40ch;margin:0 auto}
+.underline{display:block;margin:6px auto 0;width:min(420px,70%);height:16px}
+.btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:12px 26px;font-size:1.2rem;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:30px 8px 30px 8px;transition:.25s}
+.btn:hover,.btn.y{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+h2{font-size:clamp(3rem,7vw,5rem);text-align:center;color:var(--acc);transform:rotate(-1.5deg)}
+.board{border:12px solid #6b4a2f;border-radius:6px;padding:40px;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 20px 40px rgba(0,0,0,.4);margin-top:40px;background:rgba(0,0,0,.12)}
+.board .tabs{justify-content:center;margin-bottom:20px}
+.tab{font-size:1.1rem}
+.dish{border-bottom:1px dashed var(--line)}.dish b{font-family:"Caveat",cursive;font-size:1.8rem;font-weight:700}.dish small{font-size:1rem}
+.dish .price{font-family:"Caveat",cursive;font-size:1.8rem}
+.doodle{text-align:center;font-size:2rem;letter-spacing:.4em;opacity:.7;margin:10px 0}
+#moments .mo{border:2px dashed var(--line);border-radius:20px 6px 20px 6px}#moments h3{font-size:2rem;color:var(--acc)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px;align-items:start}
+.chalk-p{font-size:1.25rem;text-align:center;max-width:60ch;margin:16px auto 0}
+#services{grid-template-columns:1fr 1fr}#services b{font-family:"Caveat",cursive;font-size:1.8rem}
+.note{background:#f6f3ec;color:#1f2523;padding:30px;transform:rotate(1.5deg);box-shadow:0 14px 30px rgba(0,0,0,.4);position:relative}
+.note::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:26px;background:rgba(242,209,107,.8);transform:translateX(-50%) rotate(-3deg)}
+.note h3{font-size:2.4rem;margin-bottom:8px}
+.note .btns{justify-content:flex-start}.note .btn{border-color:#1f2523;color:#1f2523}.note .btn.y{background:#1f2523;color:#f6f3ec}
+.ci b{color:var(--acc)}
+.map{filter:grayscale(1) invert(.88) contrast(.9);border:8px solid #6b4a2f}
+footer{padding:40px 0;border-top:2px dashed var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+@media(max-width:900px){.split{grid-template-columns:1fr}.board{padding:20px;border-width:8px}}
+
+</style>
+</head>
+<body>
+
+<header><div class="wrap in"><a class="logo" href="#">Café <span>Plaisance</span></a><nav class="nav" aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#journee">La journée</a><a href="#groupes">Groupes & matchs</a><a href="#infos">Infos</a><button class="nav-cta" data-resa>Réserver</button></nav>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button></div></header><nav class="mnav" id="mnav"><a href="#carte">La carte</a><a href="#journee">La journée</a><a href="#groupes">Groupes & matchs</a><a href="#infos">Infos</a></nav>
+<main>
+<section class="hero"><div class="wrap reveal">
+ <span class="open-badge"></span>
+ <h1>Café <span>Plaisance</span></h1>
+ <svg class="underline" viewBox="0 0 400 16" aria-hidden="true"><path d="M4 10 C80 2 160 14 240 6 S360 4 396 10" fill="none" stroke="#f2d16b" stroke-width="4" stroke-linecap="round"/></svg>
+ <p class="sub">Bar · brasserie · terrasse · matchs. Rue d'Alésia, tous les jours de 6 h 30 à 2 h.</p>
+ <div class="btns"><button class="btn y" data-resa>Réserver une table</button><a class="btn" href="#carte">Lire l'ardoise</a><a class="btn" href="tel:+33145429233">01 45 42 92 33</a></div>
+</div></section>
+
+<section id="carte"><div class="wrap">
+ <h2 class="reveal">L'ardoise du jour</h2><p class="doodle" aria-hidden="true">🍕 🍔 🍻 🍷</p>
+ <div class="board reveal"><div class="tabs" id="carte-tabs"></div><div id="carte-list"></div></div>
+</div></section>
+
+<section id="journee"><div class="wrap">
+ <h2 class="reveal">Du matin au soir</h2><p class="chalk-p reveal" style="margin-bottom:36px">Café serré à 6 h 30, déjeuner copieux, happy hour à 17 h, matchs et playlists latinas jusqu'à 2 h.</p>
+ <div id="moments"></div>
+</div></section>
+
+<section id="groupes"><div class="wrap">
+ <h2 class="reveal">Les copains d'abord</h2>
+ <div class="split"><div class="note reveal"><h3>Groupes jusqu'à 250</h3><p>Afterwork, anniversaire, pot de départ, match entre amis, EVG ou EVJF : le Plaisance accueille les groupes jusqu'à 250 personnes, avec une équipe qui gère même quand la salle est pleine.</p><div class="btns" style="margin-top:18px"><button class="btn y" data-resa="Afterwork">Afterwork</button><button class="btn" data-resa="Anniversaire">Anniversaire</button></div></div>
+ <ul id="services" class="reveal"></ul></div>
+</div></section>
+
+<section id="infos"><div class="wrap">
+ <h2 class="reveal">On vous attend</h2>
+ <div class="split"><div class="reveal"><ul class="ci">
+ <li><b>Adresse</b><span>203 rue d'Alésia, 75014 Paris</span><a href="https://www.google.com/maps/dir/?api=1&destination=203+rue+d%27Al%C3%A9sia+75014+Paris" target="_blank" rel="noopener">Itinéraire →</a></li>
+ <li><b>Accès</b><span>Métro Plaisance (ligne 13), à deux pas</span></li>
+ <li><b>Téléphone</b><a href="tel:+33145429233">01 45 42 92 33</a></li>
+ <li><b>Avis</b><a href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z" target="_blank" rel="noopener">4,6 / 5 sur Google (837 avis)</a></li>
+</ul><h3 style="font-size:2.2rem;margin:26px 0 8px;color:var(--acc)">Horaires</h3><table class="hours" id="horaires"></table></div><iframe class="map" title="Plan d'accès Café Plaisance" loading="lazy" src="https://maps.google.com/maps?q=Cafe%20Plaisance%2C%20203%20rue%20d%27Al%C3%A9sia%2C%2075014%20Paris&z=16&output=embed"></iframe></div>
+</div></section>
+</main>
+<footer><div class="wrap in"><span>Café Plaisance · 203 rue d'Alésia · © <span class="year"></span></span><span class="credit">Maquette réalisée par <a href="https://ozvitrine.github.io/Oz-Vitrine/" target="_blank" rel="noopener">Oz-Vitrine</a> · <a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">▶ YouTube Oz Vitrine</a> · <a href="index.html">Toutes les propositions</a></span></div></footer>
+
+<dialog id="resa">
+ <form class="dlg" id="r-form" novalidate>
+  <button type="button" class="x" data-close aria-label="Fermer">×</button>
+  <span class="k">Réserver une table</span><h3>On vous garde une place</h3>
+  <label>Occasion<select id="r-occ"></select></label>
+  <div class="two"><label>Date<input type="date" id="r-date"></label><label>Heure<select id="r-heure"></select></label></div>
+  <div class="two"><label>Nombre de personnes<input type="number" id="r-pers" min="1" max="250" value="4"></label><label>Téléphone<input type="tel" id="r-tel" autocomplete="tel"></label></div>
+  <label>Prénom et nom<input id="r-nom" autocomplete="name"></label>
+  <label>Précisions (facultatif)<textarea id="r-msg" rows="2" placeholder="Terrasse, match à voir, gâteau d'anniversaire…"></textarea></label>
+  <p class="err" id="r-err" hidden>Merci d'indiquer le nombre de personnes, votre nom et votre téléphone.</p>
+  <button type="submit" class="go">Préparer ma réservation</button>
+  <p class="hint">Le bar confirme chaque réservation par téléphone.</p>
+ </form>
+ <div class="dlg" id="r-done" hidden>
+  <button type="button" class="x" data-close aria-label="Fermer">×</button>
+  <span class="k">Demande prête</span><h3>Plus qu'un coup de fil</h3>
+  <p>Appelez le bar pour confirmer votre table, votre récapitulatif est prêt.</p>
+  <pre id="r-recap"></pre>
+  <a class="go" href="tel:+33145429233">Appeler le 01 45 42 92 33</a>
+  <a class="alt" id="r-mail" hidden>Envoyer par e-mail</a>
+  <button type="button" class="alt" id="r-copy">Copier le récapitulatif</button>
+ </div>
+</dialog>
+<div class="callbar"><a href="tel:+33145429233">Appeler</a><button data-resa>Réserver</button></div>
+<script>
+/* =====================================================================
+   DONNÉES DU CAFÉ PLAISANCE — à mettre à jour ici
+   (relevées en décembre 2026 : Google Maps, Privateaser, Schlouk Map)
+   ===================================================================== */
+const BAR = {
+  nom: "Café Plaisance",
+  adresse: "203 rue d'Alésia, 75014 Paris",
+  tel: "01 45 42 92 33", telHref: "+33145429233",
+  metro: "Métro Plaisance (ligne 13), à deux pas",
+  email: "",            // ex. "contact@cafeleplaisance.fr" : ajoute l'envoi par e-mail dans la réservation
+  avis: "4,6 / 5 sur Google (837 avis, décembre 2026)",
+  google: "https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z",
+};
+
+// Horaires : [ouverture, fermeture] en heures décimales (fermeture après minuit : 26 = 2 h). Index 0 = dimanche.
+const HORAIRES = [[6.5,26],[6.5,26],[6.5,26],[6.5,26],[6.5,26],[6.5,26],[6.5,26]];
+const JOURS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const HAPPY = 17;     // happy hour à partir de 17 h
+
+// La carte : remplacer null par le prix (ex. "14 €")
+const CARTE = {
+  "Pizzas": [["Pizza burrata","Burrata crémeuse, tomates, basilic",null],["Pizza margherita","Tomate, mozzarella, basilic",null],["Pizza du moment","Selon l'humeur du chef",null]],
+  "Burgers & grillades": [["Burger maison","Pain brioché, cheddar, frites",null],["Viande grillée","Pièce du boucher, garniture au choix",null],["Couscous maison","La recette de la maison",null]],
+  "À partager": [["Planche de charcuterie","Pour l'apéro, à plusieurs",null],["Planche mixte","Charcuterie et fromages",null],["Tapas","Petites assiettes à partager",null]],
+  "Au bar": [["Pinte de bière","Prix doux pendant l'happy hour",null],["Cocktails","Classiques et créations de la maison",null],["Vins","Au verre ou à la bouteille",null],["Café, thé, chocolat","Dès 6 h 30",null]],
+};
+
+const MOMENTS = [
+  { h:6.5,  t:"Le café du matin", d:"Dès 6 h 30, le comptoir s'allume : café serré, croissant et journal avant le métro.", ic:"☕" },
+  { h:12,   t:"Le déjeuner", d:"Pizzas, burgers, grillades et couscous maison, des assiettes généreuses qui calent bien.", ic:"🍕" },
+  { h:17,   t:"L'happy hour", d:"À partir de 17 h, la terrasse se remplit : pintes, cocktails et planches à partager.", ic:"🍻" },
+  { h:21,   t:"La soirée", d:"Matchs sur écrans, playlists latinas qui montent en intensité, jusqu'à 2 h du matin.", ic:"⚽" },
+];
+
+const OCCASIONS = ["Afterwork","Anniversaire","Pot de départ","Match entre amis","EVG / EVJF","Soirée d'entreprise","Juste une table"];
+
+const SERVICES = [
+  ["Terrasse","Pour les beaux jours, en plein rue d'Alésia"],
+  ["Écrans géants","Les grands matchs en direct"],
+  ["Groupes","Réservation jusqu'à 250 personnes"],
+  ["Happy hour","Tous les jours à partir de 17 h"],
+  ["Ouvert 7j/7","De 6 h 30 à 2 h du matin"],
+  ["Vestiaire","Pour les soirées d'hiver"],
+];
+
+/* ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=h=>{h=h%24;const m=Math.round((h%1)*60);return `${Math.floor(h)} h${m?" "+String(m).padStart(2,"0"):""}`};
+
+function nowState(){
+  const n=new Date(), d=n.getDay(), h=n.getHours()+n.getMinutes()/60;
+  const today=HORAIRES[d], yest=HORAIRES[(d+6)%7];
+  const open=(today&&h>=today[0]&&h<today[1])||(yest&&yest[1]>24&&h<yest[1]-24);
+  let moment=MOMENTS[0]; MOMENTS.forEach(m=>{if(h>=m.h)moment=m}); if(h<MOMENTS[0].h) moment=MOMENTS[3];
+  return {open,h,d,moment,happy:open&&h>=HAPPY};
+}
+
+function renderCommon(){
+  // Ouvert / fermé + moment de la journée
+  const st=nowState();
+  $$(".open-badge").forEach(b=>b.innerHTML=`<i class="dot ${st.open?"on":""}"></i>${st.open?(st.happy?"Ouvert · happy hour en cours":"Ouvert · jusqu'à 2 h"):"Fermé · ouvre à 6 h 30"}`);
+  const M=$("#maintenant"); if(M){const m=st.moment;M.innerHTML=`<span class="m-k">En ce moment au Plaisance</span><span class="m-ic">${m.ic}</span><b>${m.t}</b><p>${m.d}</p>`}
+
+  // Horaires
+  const H=$("#horaires"); if(H) H.innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===st.d?"today":""}"><td>${JOURS[i]}</td><td>${HORAIRES[i]?fmt(HORAIRES[i][0])+" – "+fmt(HORAIRES[i][1]):"Fermé"}</td></tr>`).join("");
+
+  // Moments de la journée
+  const MO=$("#moments"); if(MO) MO.innerHTML=MOMENTS.map((m,i)=>`<article class="mo ${m===st.moment?"now":""}"><span class="mo-h">${fmt(m.h)}</span><span class="mo-ic">${m.ic}</span><h3>${m.t}</h3><p>${m.d}</p></article>`).join("");
+
+  // La carte (onglets)
+  const cats=Object.keys(CARTE), T=$("#carte-tabs"), L=$("#carte-list");
+  function carte(cat){
+    if(T) T.innerHTML=cats.map(c=>`<button class="tab ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("");
+    if(L) L.innerHTML=CARTE[cat].map(([n,d,p])=>`<div class="dish"><div><b>${n}</b><small>${d}</small></div><span class="dots"></span><span class="price">${p??"— €"}</span></div>`).join("");
+    $$("#carte-tabs .tab").forEach(b=>b.onclick=()=>carte(b.dataset.cat));
+  }
+  if(T||L) carte(cats[0]);
+
+  const S=$("#services"); if(S) S.innerHTML=SERVICES.map(([t,d],i)=>`<li><span class="s-n">${String(i+1).padStart(2,"0")}</span><b>${t}</b><small>${d}</small></li>`).join("");
+
+  // Réservation
+  const O=$("#r-occ"); if(O) O.innerHTML=OCCASIONS.map(o=>`<option>${o}</option>`).join("");
+  const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const D=$("#r-date"); if(D){D.min=iso(new Date());D.value=iso(new Date())}
+  const HS=$("#r-heure"); if(HS){const o=[];for(let h=7;h<=24;h+=.5)o.push(`<option ${h===19?"selected":""}>${fmt(h)}</option>`);HS.innerHTML=o.join("")}
+  const dlg=$("#resa");
+  document.addEventListener("click",e=>{
+    const t=e.target.closest("[data-resa]"); if(t&&dlg){e.preventDefault();$("#r-form").hidden=false;$("#r-done").hidden=true;if(t.dataset.resa&&O)O.value=t.dataset.resa;window.lenis?.stop();dlg.showModal()}
+    if(e.target.closest("[data-close]")) e.target.closest("dialog")?.close();
+  });
+  dlg?.addEventListener("close",()=>window.lenis?.start());
+  dlg?.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+  $("#r-form")?.addEventListener("submit",e=>{
+    e.preventDefault();
+    const v=id=>($("#"+id)?.value||"").trim();
+    if(!v("r-nom")||!v("r-tel")||!v("r-pers")){ $("#r-err").hidden=false; return } $("#r-err").hidden=true;
+    const dl=new Date(v("r-date")+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+    const recap=`Réservation – Café Plaisance\nOccasion : ${v("r-occ")}\nLe ${dl} à ${v("r-heure")}\nNombre de personnes : ${v("r-pers")}\nNom : ${v("r-nom")}\nTéléphone : ${v("r-tel")}${v("r-msg")?"\nPrécisions : "+v("r-msg"):""}`;
+    $("#r-recap").textContent=recap;
+    const m=$("#r-mail"); if(m&&BAR.email){m.href=`mailto:${BAR.email}?subject=${encodeURIComponent("Réservation – "+v("r-occ"))}&body=${encodeURIComponent(recap)}`;m.hidden=false}
+    $("#r-copy").onclick=()=>navigator.clipboard?.writeText(recap).then(()=>$("#r-copy").textContent="Récapitulatif copié ✓");
+    $("#r-form").hidden=true; $("#r-done").hidden=false;
+  });
+
+  $$(".year").forEach(y=>y.textContent=new Date().getFullYear());
+}
+document.addEventListener("DOMContentLoaded",renderCommon);
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  $$(".reveal").forEach(el=>io.observe(el));
+  const b=$("#burger"); if(b) b.onclick=()=>{const n=$("#mnav");n.classList.toggle("open");b.setAttribute("aria-expanded",n.classList.contains("open"))};
+  $$("#mnav a").forEach(a=>a.onclick=()=>$("#mnav").classList.remove("open"));
+});
+
+</script>
+</body>
+</html>
