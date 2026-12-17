@@ -177,6 +177,16 @@ h1,h2,h3{font-weight:400}
 .bigfoot{color:#ffe2b0;-webkit-text-stroke:0;text-shadow:0 0 30px rgba(255,179,71,.5)}
 .panel .k{filter:drop-shadow(0 0 30px rgba(255,179,71,.6))}
 
+.journee{background:#15120e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='none' stroke-linecap='round'%3E %3Cg transform='translate%2870 80%29 rotate%28-35%29'%3E%3Cpath d='M0-70C34-40 34 40 0 70C-34 40-34-40 0-70Z' fill='%2324372c'/%3E%3Cpath d='M0-68V68' stroke='%233e5a48' stroke-width='3'/%3E%3Cpath d='M0-40L22-30M0-10L26 2M0 20L22 32M0-25L-22-15M0 5L-25 17M0 35L-20 47' stroke='%2315120e' stroke-width='3'/%3E%3C/g%3E %3Cg transform='translate%28195 175%29 rotate%2830%29'%3E%3Cpath d='M0-80C38-45 38 45 0 80C-38 45-38-45 0-80Z' fill='%232a4033'/%3E%3Cpath d='M0-78V78' stroke='%2345634f' stroke-width='3'/%3E%3Cpath d='M0-45L25-33M0-12L29 0M0 22L25 36M0-28L-25-16M0 6L-28 20M0 42L-22 55' stroke='%2315120e' stroke-width='3'/%3E%3C/g%3E %3Cg transform='translate%28200 40%29 rotate%2870%29'%3E%3Cpath d='M0-45C22-25 22 25 0 45C-22 25-22-25 0-45Z' fill='%231f3027'/%3E%3Cpath d='M0-44V44' stroke='%2338523f' stroke-width='2'/%3E%3C/g%3E %3Cg transform='translate%2860 215%29 rotate%28-80%29'%3E%3Cpath d='M0-45C22-25 22 25 0 45C-22 25-22-25 0-45Z' fill='%231f3027'/%3E%3Cpath d='M0-44V44' stroke='%2338523f' stroke-width='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/260px 260px}
+.journee .now-box{background:#1a1511;border:12px solid #5a3a24;border-radius:160px 160px 18px 18px;padding:70px 30px 30px;box-shadow:inset 0 0 0 3px #c9a35d,inset 0 0 40px rgba(0,0,0,.6),0 0 0 3px #2a1a10,0 24px 50px rgba(0,0,0,.55);position:relative}
+.journee .now-box::before{content:"";position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,#c9a35d 0 22%,#5a3a24 24% 48%,#c9a35d 50% 56%,#5a3a24 58%);border-radius:50%;width:56px;height:56px}
+.mur{position:relative;padding:clamp(60px,9vw,120px) 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%233a2219'/%3E%3Cg fill='%238a4630'%3E%3Crect x='2' y='2' width='56' height='26'/%3E%3Crect x='62' y='2' width='56' height='26' fill='%237a3c28'/%3E%3Crect x='-28' y='32' width='56' height='26' fill='%2393503a'/%3E%3Crect x='32' y='32' width='56' height='26'/%3E%3Crect x='92' y='32' width='56' height='26' fill='%2393503a'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px 45px;text-align:center;overflow:hidden}
+.mur::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 15%,rgba(255,190,90,.35),transparent 55%),linear-gradient(180deg,rgba(20,17,14,.55),rgba(20,17,14,.15) 40%,rgba(20,17,14,.7))}
+.mur svg{position:relative;width:min(560px,86vw);height:auto;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.35))}
+.mur p{position:relative;margin:22px auto 0;padding:0 20px;max-width:40ch;color:#f3e9d8;font-size:1.05rem}
+.mur .appl{position:absolute;top:34px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#fff6d0 0 18%,#ffb347 30%,rgba(255,179,71,0) 70%)}
+.mur .appl.a{left:calc(50% - min(300px,46vw))}.mur .appl.b{right:calc(50% - min(300px,46vw))}
+
 </style>
 </head>
 <body>
@@ -209,6 +219,15 @@ h1,h2,h3{font-weight:400}
  <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
 </div></section>
 
+<section class="mur" aria-label="Le mur peint du Café Le Plaisance"><span class="appl a"></span><span class="appl b"></span>
+<svg viewBox="0 0 560 400" role="img" aria-label="Café Le Plaisance Bistro"><defs><filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter><path id="arcTop" d="M110 200 A170 170 0 0 1 450 200"/></defs>
+<g filter="url(#paint)" fill="#f2ede2" stroke="none">
+<path d="M95 175 A185 185 0 0 1 200 40" fill="none" stroke="#f2ede2" stroke-width="5"/><path d="M360 40 A185 185 0 0 1 465 175" fill="none" stroke="#f2ede2" stroke-width="5"/>
+<path d="M100 250 A185 185 0 0 0 150 320" fill="none" stroke="#f2ede2" stroke-width="5"/><path d="M462 250 A185 185 0 0 1 432 300" fill="none" stroke="#f2ede2" stroke-width="5"/>
+<text font-family="Rye,serif" font-size="46" text-anchor="middle"><textPath href="#arcTop" startOffset="50%">CAFÉ</textPath></text>
+<text x="280" y="235" font-family="Rye,serif" font-size="74" text-anchor="middle" letter-spacing="2"><tspan font-size="86">Le</tspan> PLAISANCE</text>
+<text x="300" y="330" font-family="Caveat,cursive" font-size="96" text-anchor="middle" transform="rotate(-6 300 320)">Bistro</text></g></svg>
+<p>Pizzas, burgers, planches à partager — et la bière bien fraîche, sous la verrière, 7 jours sur 7.</p></section>
 <section class="photos" id="photos"><div class="wrap">
  <div class="ph-head reveal"><div><span class="ph-k">Photos</span><h2 class="ph-t">Le Plaisance en images</h2><p class="ph-p">Plus de 260 photos partagées par les clients sur la fiche Google du Café Plaisance : la terrasse, les assiettes, les soirées.</p></div>
  <a class="ph-btn" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener">Voir toutes les photos sur Google ↗</a></div>
@@ -430,18 +449,31 @@ document.addEventListener("DOMContentLoaded",()=>{
     const by=H*.8,ap=clamp((p-.25)/.35);
     cx.fillStyle=`rgba(200,90,50,${.3+.65*ap})`;cx.beginPath();cx.roundRect?cx.roundRect(W*.62,by,W*.36,H*.12,14):cx.rect(W*.62,by,W*.36,H*.12);cx.fill();
     cx.fillStyle=`rgba(160,65,35,${.3+.6*ap})`;cx.fillRect(W*.62,by-H*.1,W*.36,H*.1);
-    for(let i=0;i<4;i++){const cxp=W*(.44+i*.07),cy=H*.86;cx.strokeStyle=`rgba(200,160,100,${.25+.6*ap})`;cx.lineWidth=Math.max(3,W*.003);cx.beginPath();cx.arc(cxp,cy-H*.06,W*.022,Math.PI,0);cx.stroke();
+    for(let i=0;i<4;i++){const cxp=W*(.66+i*.085),cy=H*.9;cx.strokeStyle=`rgba(200,160,100,${.25+.6*ap})`;cx.lineWidth=Math.max(3,W*.003);cx.beginPath();cx.arc(cxp,cy-H*.06,W*.022,Math.PI,0);cx.stroke();
       cx.fillStyle=`rgba(232,217,181,${.2+.5*ap})`;cx.fillRect(cxp-W*.022,cy-H*.02,W*.044,H*.012);cx.fillStyle="rgba(20,16,12,.9)";cx.fillRect(cxp-W*.003,cy-H*.01,W*.006,H*.08)}
-    // comptoir en tôle verte et rouille
-    const cxL=W*.3,cw=W*.16,cTop=H*.62;for(let i=0;i<14;i++){cx.fillStyle=i%2?`rgba(70,105,80,${.35+.5*ap})`:`rgba(150,95,45,${.3+.5*ap})`;cx.fillRect(cxL+i*cw/14,cTop,cw/14+1,H*.3)}
-    cx.fillStyle="rgba(15,12,10,.9)";cx.fillRect(cxL-6,cTop-8,cw+12,10);
+    // arrière-bar : étagères rétroéclairées en bleu, bouteilles
+    const bL=W*(W<900?.52:.4),bW=W*(W<900?.44:.2),cTop=H*.62;
+    for(let s=0;s<3;s++){const sy=H*(.44+s*.06);
+      const lg=cx.createLinearGradient(0,sy-H*.05,0,sy);lg.addColorStop(0,"rgba(40,90,255,0)");lg.addColorStop(1,`rgba(60,110,255,${.15+.45*ap})`);cx.fillStyle=lg;cx.fillRect(bL,sy-H*.05,bW,H*.05);
+      for(let k=0;k<11;k++){const bx=bL+bW*(k+.5)/11,bh=H*(.028+((k*7+s*3)%5)*.004),hue=(k*53+s*97)%360;
+        cx.fillStyle=`hsla(${hue},55%,${30+lit*15}%,${.35+.5*ap})`;cx.fillRect(bx-W*.004,sy-bh,W*.008,bh);cx.fillRect(bx-W*.0015,sy-bh-H*.012,W*.003,H*.012)}
+      cx.fillStyle=`rgba(120,170,255,${.4+.5*ap})`;cx.fillRect(bL,sy,bW,2)}
+    // suspension rouge au-dessus du bar
+    {const lx=bL+bW*.35,ly=H*.34,on=clamp((p-.2)/.1);cx.strokeStyle="rgba(10,8,6,.95)";cx.lineWidth=1.4;cx.beginPath();cx.moveTo(lx,0);cx.lineTo(lx,ly-H*.03);cx.stroke();
+      cx.fillStyle=`rgb(${150+90*on},20,25)`;cx.beginPath();cx.moveTo(lx-W*.02,ly);cx.quadraticCurveTo(lx,ly-H*.05,lx+W*.02,ly);cx.closePath();cx.fill();
+      if(on>0){const rg=cx.createRadialGradient(lx,ly,0,lx,ly+H*.1,H*.22);rg.addColorStop(0,`rgba(255,60,50,${.3*on})`);rg.addColorStop(1,"rgba(255,60,50,0)");cx.fillStyle=rg;cx.fillRect(lx-H*.22,ly,H*.44,H*.3)}}
+    // comptoir en tôle ondulée, éclairé par en dessous (rouge-orangé)
+    const ribs=W<900?20:30;for(let i=0;i<ribs;i++){const x=bL+i*bW/ribs,rg=cx.createLinearGradient(0,cTop,0,H*.92);
+      rg.addColorStop(0,`rgba(${i%2?70:110},${i%2?28:45},${i%2?18:25},${.5+.4*ap})`);rg.addColorStop(1,`rgba(255,${i%2?70:110},40,${.15+.75*ap})`);cx.fillStyle=rg;cx.fillRect(x,cTop,bW/ribs+1,H*.3)}
+    {const gl=cx.createLinearGradient(0,H*.86,0,H*.95);gl.addColorStop(0,"rgba(255,90,40,0)");gl.addColorStop(1,`rgba(255,90,40,${.35*ap})`);cx.fillStyle=gl;cx.fillRect(bL-W*.04,H*.86,bW+W*.08,H*.09)}
+    cx.fillStyle="#b07a45";cx.fillRect(bL-6,cTop-8,bW+12,9);cx.fillStyle="rgba(15,12,10,.9)";cx.fillRect(bL-6,cTop+1,bW+12,3);
     // four à pizza en mosaïque noire et blanche
-    const ox=W*(W<900?.2:.22),oy=H*.92,orr=Math.min(W,H)*.13;cx.save();cx.beginPath();cx.arc(ox,oy,orr,Math.PI,0);cx.closePath();cx.fillStyle="#0d0d0d";cx.fill();cx.clip();
+    const ox=W*(W<900?.1:.13),oy=H*.92,orr=Math.min(W,H)*.13;cx.save();cx.beginPath();cx.arc(ox,oy,orr,Math.PI,0);cx.closePath();cx.fillStyle="#0d0d0d";cx.fill();cx.clip();
     cx.strokeStyle=`rgba(232,226,212,${.25+.6*ap})`;cx.lineWidth=2;for(let i=0;i<46;i++){const a=Math.PI+((i*.37)%1)*Math.PI,r=orr*((i*.61)%1);const x=ox+Math.cos(a)*r,y=oy+Math.sin(a)*r;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+orr*.18*Math.cos(a+1),y+orr*.18*Math.sin(a+1));cx.lineTo(x+orr*.2*Math.cos(a+2.2),y+orr*.2*Math.sin(a+2.2));cx.stroke()}
     cx.restore();cx.fillStyle=`rgba(255,120,40,${.25+.6*ap})`;cx.beginPath();cx.ellipse(ox,oy-orr*.12,orr*.32,orr*.18,0,Math.PI,0);cx.fill();
     // table et pinte
-    cx.fillStyle="#0e0b09";cx.fillRect(W*.5,H*.84,W*.1,H*.015);cx.fillRect(W*.548,H*.855,W*.006,H*.12);
-    if(p>.55){const f=clamp((p-.55)/.25);cx.fillStyle=`rgba(255,190,80,${.85*f})`;cx.fillRect(W*.535,H*.84-H*.06*f,W*.016,H*.06*f);cx.fillStyle=`rgba(255,250,235,${f})`;cx.fillRect(W*.535,H*.84-H*.06*f-4,W*.016,5)}
+    cx.fillStyle="#0e0b09";cx.fillRect(W*.72,H*.87,W*.12,H*.015);cx.fillRect(W*.777,H*.885,W*.006,H*.1);
+    if(p>.55){const f=clamp((p-.55)/.25);cx.fillStyle=`rgba(255,190,80,${.85*f})`;cx.fillRect(W*.765,H*.87-H*.06*f,W*.016,H*.06*f);cx.fillStyle=`rgba(255,250,235,${f})`;cx.fillRect(W*.765,H*.87-H*.06*f-4,W*.016,5)}
   }
 
   size();
