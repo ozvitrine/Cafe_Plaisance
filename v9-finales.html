@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script id="oz-anim-toggle">(()=>{let off=false;try{off=localStorage.getItem("oz-anim")==="off"}catch(e){}
+window.__ANIM_OFF=off;if(!off)return;document.documentElement.classList.add("anim-off");
+const mm=window.matchMedia.bind(window);
+window.matchMedia=q=>/prefers-reduced-motion\s*:\s*reduce/.test(q)?{matches:true,media:q,onchange:null,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){},dispatchEvent(){return false}}:mm(q);
+try{Object.defineProperty(window,"ANIMATED",{get:()=>false,set(){},configurable:true})}catch(e){}})();</script>
+<style>
+.anim-off *,.anim-off *::before,.anim-off *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.anim-off .n-snow,.anim-off .f-fx{display:none!important}
+.oz-anim{position:fixed;right:16px;bottom:18px;z-index:81;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(15,12,10,.88);color:#fff;font:700 .78rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.oz-anim:hover{background:rgba(15,12,10,.96)}
+.oz-anim:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+.oz-anim .dot{width:9px;height:9px;border-radius:50%;background:#3fd46b;box-shadow:0 0 8px #3fd46b}
+.anim-off .oz-anim .dot{background:#888;box-shadow:none}
+@media(max-width:900px){.oz-anim{bottom:74px;right:10px;padding:9px 13px}}
+</style>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -211,6 +226,19 @@ h1,h2,h3{font-weight:400}
 .s-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:34px}
 .s-card{background:rgba(255,255,255,.04);border:1px solid rgba(243,233,216,.14);border-radius:18px;padding:26px;border-top:4px solid var(--s-main)}
 .s-card .ic{font-size:2rem}.s-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.3rem;margin:12px 0 8px}.s-card p{opacity:.84;font-size:.97rem}
+.s-cal{margin-top:46px;padding-top:34px;border-top:1px solid rgba(243,233,216,.14)}
+.s-cal-t{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:16px}
+.s-filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.s-f{padding:8px 14px;border-radius:999px;border:1px solid rgba(243,233,216,.2);background:transparent;color:inherit;font:700 .78rem/1 Manrope,system-ui,sans-serif;cursor:pointer}
+.s-f[aria-pressed=true]{background:#f3e9d8;color:#14110e;border-color:#f3e9d8}
+.s-list{list-style:none;display:grid;gap:8px}
+.s-list li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(243,233,216,.1)}
+.s-list li.big{border-color:color-mix(in srgb,var(--s-acc) 55%,transparent);background:color-mix(in srgb,var(--s-main) 18%,transparent)}
+.s-list .d{display:flex;flex-direction:column;align-items:center;line-height:1;font-family:"Courier New",ui-monospace,monospace;color:#ffb347}
+.s-list .d b{font-size:1.6rem}.s-list .d span{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.s-list .e strong{display:block;font-weight:700}.s-list .e small{opacity:.65}
+.s-list .jj{font:800 .78rem/1 Manrope,system-ui,sans-serif;letter-spacing:.08em;opacity:.8;white-space:nowrap}
+.s-list .mo{grid-column:1/-1;background:none;border:0;padding:10px 4px 0;font:800 .72rem/1 Manrope,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--s-acc);display:block}
 .s-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .s-btn{display:inline-flex;align-items:center;padding:14px 24px;border-radius:999px;font:800 .82rem/1 Manrope,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(243,233,216,.2);color:inherit;background:transparent;cursor:pointer}
 .s-btn.main{background:var(--s-main);border-color:var(--s-main);color:#fff}
@@ -237,11 +265,12 @@ h1,h2,h3{font-weight:400}
 <section class="finales" id="finales" aria-label="Soirs de finale">
 <div class="s-wrap"><p class="s-eyebrow">Soirs de finale au Plaisance</p><h2>Les grandes finales, <em>sur grand écran</em></h2>
 <div class="s-tabs" role="tablist" aria-label="Choisir le sport"></div>
-<div class="s-board" aria-live="polite"><div class="l"><p class="lab">Prochaine finale</p><p class="ev"></p><p class="when"></p><p class="where"></p></div><div class="r"><p class="j"></p><p class="jl">avant le coup d'envoi</p></div></div>
+<div class="s-board" aria-live="polite"><div class="l"><p class="lab">Prochain grand rendez-vous</p><p class="ev"></p><p class="when"></p><p class="where"></p></div><div class="r"><p class="j"></p><p class="jl">avant le coup d'envoi</p></div></div>
 <p class="s-more"></p>
 <div class="s-cards"></div>
+<div class="s-cal" id="calendrier-sportif"><h3 class="s-cal-t">Le calendrier sportif</h3><div class="s-filt" role="group" aria-label="Filtrer le calendrier"></div><ol class="s-list"></ol></div>
 <div class="s-cta"><button class="s-btn main" data-resa>Réserver pour le match</button><a class="s-btn" href="tel:+33145429233">01 45 42 92 33</a></div>
-<p class="s-note">Diffusion selon les droits TV et la programmation du bar. Horaires des coups d'envoi à confirmer auprès des organisateurs.</p>
+<p class="s-note">Diffusion selon les droits TV et la programmation du bar. Dates officielles des organisateurs ; horaires des coups d'envoi à confirmer.</p>
 </div></section>
 <section class="sec carte" id="carte"><div class="wrap">
  <p class="eyebrow reveal">La carte</p><h2 class="reveal">Une carte <em>généreuse</em></h2>
@@ -558,11 +587,11 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 </script>
 <script>
-(()=>{const S={"foot": {"name": "Football", "emoji": "⚽", "main": "#1f8a3d", "acc": "#ffd24a", "events": [["2027-06-05", "Finale de la Ligue des champions", "Madrid · Estadio Metropolitano"]], "cards": [["📺", "Ligue des champions, Ligue 1, les Bleus", "Les grands matchs sur nos écrans, selon diffusion, jusqu'à 2 h du matin."], ["🍻", "Venez en groupe", "Supporters, équipes, amis : jusqu'à 250 personnes, sur réservation."], ["🍕", "Pendant le match", "Pizzas, burgers et planches à partager, sans rater une action."]]}, "nfl": {"name": "Football américain", "emoji": "🏈", "main": "#1d3f8f", "acc": "#ff4d4d", "events": [["2027-02-14", "Super Bowl LXI", "Los Angeles · SoFi Stadium"]], "cards": [["🏈", "La nuit du Super Bowl", "Le match se joue dans la nuit du dimanche au lundi, heure de Paris : renseignez-vous au bar pour la soirée."], ["🍔", "Burgers &amp; grillades", "L'ambiance américaine, côté assiette."], ["🍻", "Entre fans", "Venez en groupe, on vous garde les meilleures places face à l'écran."]]}, "rugby": {"name": "Rugby", "emoji": "🏉", "main": "#2d6a3e", "acc": "#ffd24a", "events": [["2027-03-13", "Six Nations : Irlande – France", "Dernière journée · Dublin"]], "cards": [["🏉", "Six Nations &amp; Top 14", "Les matchs du XV de France et du championnat sur nos écrans, selon diffusion."], ["🍺", "Troisième mi-temps", "Pintes et planches à partager après le coup de sifflet."], ["👥", "Clubs &amp; associations", "On accueille les groupes jusqu'à 250 personnes, sur réservation."]]}, "tennis": {"name": "Tennis", "emoji": "🎾", "main": "#c4572a", "acc": "#e6f24a", "events": [["2027-06-05", "Roland-Garros : finale dames", "Paris · court Philippe-Chatrier"], ["2027-06-06", "Roland-Garros : finale messieurs", "Paris · court Philippe-Chatrier"]], "cards": [["🎾", "Roland-Garros en terrasse", "La quinzaine parisienne sur écran, au soleil, rue d'Alésia."], ["🍹", "Happy hour dès 17 h", "Pour les fins de match en terrasse."], ["☀️", "Du matin au soir", "Ouvert 7 j/7 de 6 h 30 à 2 h : on ne rate aucun set."]]}},K=Object.keys(S);const sec=document.getElementById("finales");if(!sec)return;
+(()=>{const S={"foot": {"name": "Football", "emoji": "⚽", "main": "#1f8a3d", "acc": "#ffd24a", "events": [["2027-06-05", "Finale de la Ligue des champions", "Madrid · Estadio Metropolitano", 1], ["2027-06-24", "Coupe du monde féminine : match d'ouverture", "Rio de Janeiro · Maracanã", 0], ["2027-07-25", "Coupe du monde féminine : finale", "Rio de Janeiro · Maracanã", 1]], "cards": [["📺", "Ligue des champions &amp; Coupe du monde féminine", "Les grands matchs sur nos écrans, selon diffusion, jusqu'à 2 h du matin."], ["🍻", "Venez en groupe", "Supporters, équipes, amis : jusqu'à 250 personnes, sur réservation."], ["🍕", "Pendant le match", "Pizzas, burgers et planches à partager, sans rater une action."]]}, "nfl": {"name": "Football américain", "emoji": "🏈", "main": "#1d3f8f", "acc": "#ff4d4d", "events": [["2027-02-14", "Super Bowl LXI", "Los Angeles · SoFi Stadium", 1]], "cards": [["🏈", "La nuit du Super Bowl", "Le match se joue dans la nuit du dimanche au lundi, heure de Paris : renseignez-vous au bar pour la soirée."], ["🍔", "Burgers &amp; grillades", "L'ambiance américaine, côté assiette."], ["🍻", "Entre fans", "Venez en groupe, on vous garde les meilleures places face à l'écran."]]}, "rugby": {"name": "Rugby", "emoji": "🏉", "main": "#2d6a3e", "acc": "#ffd24a", "events": [["2027-02-06", "Six Nations : France – Pays de Galles", "Saint-Denis · Stade de France", 0], ["2027-02-14", "Six Nations : Angleterre – France", "Londres · Twickenham", 0], ["2027-03-06", "Six Nations : Italie – France", "Rome · Stadio Olimpico", 0], ["2027-03-13", "Six Nations : Irlande – France, dernière journée", "Dublin · Aviva Stadium", 1], ["2027-10-01", "Coupe du monde : match d'ouverture", "Perth · Australie", 0], ["2027-10-02", "Coupe du monde : France – États-Unis", "Australie", 0], ["2027-11-13", "Coupe du monde de rugby : finale", "Sydney · Stadium Australia", 1]], "cards": [["🏉", "Six Nations &amp; Coupe du monde", "Les matchs du XV de France sur nos écrans, selon diffusion. Avec l'Australie, certains coups d'envoi tomberont le matin : le bar ouvre dès 6 h 30."], ["🍺", "Troisième mi-temps", "Pintes et planches à partager après le coup de sifflet."], ["👥", "Clubs &amp; associations", "On accueille les groupes jusqu'à 250 personnes, sur réservation."]]}, "tennis": {"name": "Tennis", "emoji": "🎾", "main": "#c4572a", "acc": "#e6f24a", "events": [["2027-01-31", "Open d'Australie : finale messieurs", "Melbourne Park", 1], ["2027-06-05", "Roland-Garros : finale dames", "Paris · court Philippe-Chatrier", 1], ["2027-06-06", "Roland-Garros : finale messieurs", "Paris · court Philippe-Chatrier", 1], ["2027-07-11", "Wimbledon : finale messieurs", "Londres · All England Club", 1], ["2027-09-12", "US Open : finale messieurs", "New York · Flushing Meadows", 1]], "cards": [["🎾", "Les Grands Chelems", "Open d'Australie, Roland-Garros, Wimbledon, US Open : les finales sur écran, selon diffusion."], ["🍹", "Happy hour dès 17 h", "Pour les fins de match en terrasse."], ["☀️", "Du matin au soir", "Ouvert 7 j/7 de 6 h 30 à 2 h : on ne rate aucun set."]]}},K=Object.keys(S);const sec=document.getElementById("finales");if(!sec)return;
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-const next=k=>S[k].events.map(e=>({d:pd(e[0]),t:e[1],w:e[2]})).filter(e=>e.d>=today).sort((a,b)=>a.d-b.d);
+const all=k=>S[k].events.map(e=>({d:pd(e[0]),t:e[1],w:e[2],big:!!e[3],k})).filter(e=>e.d>=today).sort((a,b)=>a.d-b.d);const next=k=>all(k).filter(e=>e.big);
 const tabs=sec.querySelector(".s-tabs");
 tabs.innerHTML=K.map(k=>`<button class="s-tab" role="tab" data-k="${k}" aria-selected="false">${S[k].emoji} ${S[k].name}</button>`).join("");
 function show(k){const s=S[k];window.SPORT=k;sec.style.setProperty("--s-main",s.main);sec.style.setProperty("--s-acc",s.acc);
@@ -573,10 +602,23 @@ function show(k){const s=S[k];window.SPORT=k;sec.style.setProperty("--s-main",s.
     sec.querySelector(".s-more").textContent=ev.length>1?"Puis : "+ev.slice(1).map(x=>x.t+", "+fmt(x.d)).join(" · "):""}
   else{sec.querySelector(".ev").textContent="Prochaine finale";sec.querySelector(".when").textContent="Date à confirmer";sec.querySelector(".where").textContent="";sec.querySelector(".j").textContent="—";sec.querySelector(".s-more").textContent=""}
   sec.querySelector(".s-cards").innerHTML=s.cards.map(([i,t,p])=>`<div class="s-card"><div class="ic" aria-hidden="true">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
-  if(window.__redraw)window.__redraw()}
+  setFilt(k);if(window.__redraw)window.__redraw()}
+const filt=sec.querySelector(".s-filt"),list=sec.querySelector(".s-list");
+filt.innerHTML=`<button class="s-f" data-f="tous">Tous les sports</button>`+K.map(k=>`<button class="s-f" data-f="${k}">${S[k].emoji} ${S[k].name}</button>`).join("");
+function setFilt(f){filt.querySelectorAll(".s-f").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  const ev=(f==="tous"?K.flatMap(all):all(f)).sort((a,b)=>a.d-b.d);let mo="",h="";
+  ev.forEach(e=>{const m=e.d.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});if(m!==mo){mo=m;h+=`<li class="mo">${m}</li>`}
+    const n=Math.round((e.d-today)/864e5);h+=`<li class="${e.big?"big":""}"><time class="d" datetime="${e.d.toISOString().slice(0,10)}"><b>${e.d.getDate()}</b><span>${e.d.toLocaleDateString("fr-FR",{month:"short"})}</span></time><span class="e"><strong>${S[e.k].emoji} ${e.t}</strong><small>${e.w}</small></span><span class="jj">${n>0?"J-"+n:"Aujourd'hui"}</span></li>`});
+  list.innerHTML=h||`<li><span class="e"><strong>Nouvelles dates à venir</strong></span></li>`}
+filt.addEventListener("click",e=>{const b=e.target.closest(".s-f");if(b)setFilt(b.dataset.f)});
 tabs.addEventListener("click",e=>{const b=e.target.closest(".s-tab");if(b){show(b.dataset.k);history.replaceState(null,"","?sport="+b.dataset.k)}});
 const want=new URLSearchParams(location.search).get("sport");
 let k=S[want]?want:K.map(k=>[k,next(k)[0]]).filter(x=>x[1]).sort((a,b)=>a[1].d-b[1].d).map(x=>x[0])[0]||"foot";
-show(k);})();
-</script></body>
+show(k);setFilt("tous");})();
+</script><script>(()=>{const off=!!window.__ANIM_OFF,b=document.createElement("button");b.type="button";b.className="oz-anim";
+b.setAttribute("aria-pressed",String(!off));b.title=off?"Réactiver les animations":"Couper les animations (neige, confettis, défilement animé)";
+b.innerHTML=`<span class="dot" aria-hidden="true"></span>Animations : ${off?"OFF":"ON"}`;
+b.addEventListener("click",()=>{try{localStorage.setItem("oz-anim",off?"on":"off")}catch(e){}location.reload()});
+document.body.appendChild(b)})();</script>
+</body>
 </html>
