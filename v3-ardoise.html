@@ -57,6 +57,22 @@ dialog::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(4px)}
 .dlg .err{color:#c0392b;font-size:.85rem;margin-top:10px}
 .dlg .hint{font-size:.78rem;opacity:.65;text-align:center;margin-top:10px}
 .callbar{display:none}
+.photos{padding:100px 0}
+.ph-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.ph-k{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:var(--acc2,var(--acc))}
+.ph-t{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05;margin:10px 0}
+.ph-p{max-width:52ch;opacity:.8}
+.ph-btn{display:inline-block;padding:15px 24px;border-radius:40px;background:var(--acc);color:var(--on-acc);font-weight:800;text-decoration:none;white-space:nowrap}
+.ph-btn:hover{filter:brightness(1.08)}
+.ph-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+.ph{position:relative;overflow:hidden;border-radius:var(--rad,14px);text-decoration:none;color:#fff;display:flex;align-items:flex-end;padding:18px;transition:transform .4s}
+.ph:nth-child(1){grid-column:span 2;grid-row:span 2}.ph:nth-child(6){grid-column:1/-1}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.6))}
+.ph:hover{transform:scale(1.02)}
+.ph-ic{position:absolute;right:16px;top:12px;font-size:2.6rem;z-index:1;transition:transform .5s}.ph:hover .ph-ic{transform:scale(1.2) rotate(-8deg)}
+.ph-l{position:relative;z-index:1}.ph-l b{display:block;font-size:1.2rem}.ph-l small{opacity:.85;font-size:.78rem}
+.ph-note{margin-top:16px;font-size:.82rem;opacity:.7}
+@media(max-width:900px){.ph-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.ph:nth-child(1){grid-column:span 2}}
 @media(max-width:900px){.nav{display:none}.burger{display:block}
  .mnav.open{display:flex;flex-direction:column;gap:16px;padding:20px 4vw;position:fixed;left:0;right:0;top:var(--hdr,70px);z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
  #carte-list,#moments,#services{grid-template-columns:1fr}.dlg .two{grid-template-columns:1fr}
@@ -66,11 +82,11 @@ dialog::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(4px)}
  body{padding-bottom:56px}}
 
 .ci{list-style:none;display:grid;gap:14px}.ci li{display:grid;gap:2px}.ci b{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2,var(--acc))}.ci a{font-weight:700}
-:root{--bg:#1f2523;--ink:#efeee8;--acc:#f2d16b;--on-acc:#1f2523;--acc2:#f2d16b;--line:rgba(239,238,232,.2);--hdr:84px;--rad:6px;--dlg-bg:#f6f3ec}
+:root{--bg:#121614;--ink:#efeee8;--acc:#f2d16b;--on-acc:#1f2523;--acc2:#f2d16b;--line:rgba(239,238,232,.2);--hdr:84px;--rad:6px;--dlg-bg:#f6f3ec}
 body{font-family:"Kalam",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:1.05rem;
  background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.05),transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(255,255,255,.04),transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 h1,h2,h3{font-family:"Caveat",cursive;font-weight:700;line-height:1}
-header{position:sticky;top:0;z-index:50;background:rgba(31,37,35,.95);border-bottom:2px dashed var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(18,22,20,.96);border-bottom:2px dashed var(--line)}
 header .in{height:84px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:"Caveat",cursive;font-size:2.2rem;text-decoration:none}.logo span{color:var(--acc)}
 .nav a,.nav button{font-size:1.05rem}.nav a:hover{color:var(--acc)}
@@ -109,8 +125,8 @@ footer{padding:40px 0;border-top:2px dashed var(--line)}footer .in{display:flex;
 </head>
 <body>
 
-<header><div class="wrap in"><a class="logo" href="#">Café <span>Plaisance</span></a><nav class="nav" aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#journee">La journée</a><a href="#groupes">Groupes & matchs</a><a href="#infos">Infos</a><button class="nav-cta" data-resa>Réserver</button></nav>
-<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button></div></header><nav class="mnav" id="mnav"><a href="#carte">La carte</a><a href="#journee">La journée</a><a href="#groupes">Groupes & matchs</a><a href="#infos">Infos</a></nav>
+<header><div class="wrap in"><a class="logo" href="#">Café <span>Plaisance</span></a><nav class="nav" aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#journee">La journée</a><a href="#groupes">Groupes & matchs</a><a href="#photos">Photos</a><a href="#infos">Infos</a><button class="nav-cta" data-resa>Réserver</button></nav>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button></div></header><nav class="mnav" id="mnav"><a href="#carte">La carte</a><a href="#journee">La journée</a><a href="#groupes">Groupes & matchs</a><a href="#photos">Photos</a><a href="#infos">Infos</a></nav>
 <main>
 <section class="hero"><div class="wrap reveal">
  <span class="open-badge"></span>
@@ -136,6 +152,12 @@ footer{padding:40px 0;border-top:2px dashed var(--line)}footer .in{display:flex;
  <ul id="services" class="reveal"></ul></div>
 </div></section>
 
+<section class="photos" id="photos"><div class="wrap">
+ <div class="ph-head reveal"><div><span class="ph-k">Photos</span><h2 class="ph-t">Le Plaisance en images</h2><p class="ph-p">Plus de 260 photos partagées par les clients sur la fiche Google du Café Plaisance : la terrasse, les assiettes, les soirées.</p></div>
+ <a class="ph-btn" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener">Voir toutes les photos sur Google ↗</a></div>
+ <div class="ph-grid"><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#ffcf4a,#e9973b 60%,#3b2a1a)"><span class="ph-ic">☀️</span><span class="ph-l"><b>La terrasse</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#6b4a2f,#2a1d14)"><span class="ph-ic">☕</span><span class="ph-l"><b>Le comptoir</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#ff7a2f,#a7341b 60%,#3b120a)"><span class="ph-ic">🍕</span><span class="ph-l"><b>Les pizzas</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#c98b3a,#6b3a12 60%,#22120a)"><span class="ph-ic">🍔</span><span class="ph-l"><b>Les burgers</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#2bb673,#0f4a30 60%,#071f14)"><span class="ph-ic">⚽</span><span class="ph-l"><b>Les soirées match</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#ff4fa3,#7a1f5a 60%,#25081b)"><span class="ph-ic">🍹</span><span class="ph-l"><b>Les cocktails</b><small>Voir sur Google ↗</small></span></a></div>
+ <p class="ph-note reveal">Les photos s'ouvrent sur la fiche Google du Café Plaisance. Note : 4,6 / 5 (837 avis, décembre 2026).</p>
+</div></section>
 <section id="infos"><div class="wrap">
  <h2 class="reveal">On vous attend</h2>
  <div class="split"><div class="reveal"><ul class="ci">
