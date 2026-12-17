@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Plaisance · La verrière · Paris 14e</title>
+<meta name="description" content="Café Plaisance, bar-brasserie de quartier au 203 rue d'Alésia, Paris 14e : ouvert 7j/7 de 6 h 30 à 2 h, terrasse, happy hour dès 17 h, pizzas, burgers, grillades, matchs sur écrans, groupes jusqu'à 250 personnes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Café Plaisance","telephone":"+33145429233","servesCuisine":["Pizzas","Burgers","Grillades"],"openingHours":"Mo-Su 06:30-02:00","address":{"@type":"PostalAddress","streetAddress":"203 rue d'Alésia","postalCode":"75014","addressLocality":"Paris","addressCountry":"FR"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}a{color:inherit}button{font:inherit;cursor:pointer}[hidden]{display:none!important}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+.nav{display:flex;gap:28px;align-items:center;white-space:nowrap}.nav a{text-decoration:none}
+.burger{display:none;background:none;border:0;font-size:1.6rem;color:inherit}.mnav{display:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c0392b;margin-right:8px;vertical-align:middle}.dot.on{background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.open-badge{font-size:.78rem;font-weight:700;letter-spacing:.06em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:transparent;color:inherit;padding:10px 18px;border-radius:40px;font-weight:700;font-size:.85rem;transition:.25s}
+.tab.on,.tab:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.dish{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.dish b{display:block;font-size:1.05rem}.dish small{display:block;opacity:.7;font-size:.85rem}
+.dish .dots{flex:1}.dish .price{font-weight:800;color:var(--acc2,var(--acc));white-space:nowrap}
+#carte-list{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}
+.hours{width:100%;border-collapse:collapse}.hours td{padding:8px 0;border-bottom:1px solid var(--line)}.hours td+td{text-align:right}
+.hours tr.today td{font-weight:800;color:var(--acc2,var(--acc))}
+#moments{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mo{padding:24px;border:1px solid var(--line);border-radius:var(--rad,14px);position:relative}
+.mo.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.mo.now::after{content:"maintenant";position:absolute;top:-11px;right:14px;background:var(--acc);color:var(--on-acc);font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.mo-h{font-weight:800;opacity:.7;font-size:.85rem}.mo-ic{display:block;font-size:2rem;margin:8px 0}.mo h3{font-size:1.2rem;margin-bottom:6px}.mo p{opacity:.8;font-size:.92rem}
+#services{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+#services li{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+#services .s-n{display:block;font-size:.75rem;font-weight:800;color:var(--acc2,var(--acc));letter-spacing:.15em}
+#services b{display:block;font-size:1.15rem;margin:4px 0}#services small{opacity:.75}
+#maintenant{display:flex;flex-direction:column;gap:4px}
+#maintenant .m-k{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;opacity:.7}
+#maintenant .m-ic{font-size:2.4rem}#maintenant b{font-size:1.4rem}#maintenant p{opacity:.85}
+.map{width:100%;height:100%;min-height:340px;border:0}
+.credit{font-size:.8rem;opacity:.85}.credit a{text-decoration:underline}
+dialog{margin:auto;width:min(540px,94vw);padding:0;border:0;border-radius:var(--rad,14px);background:var(--dlg-bg,#fff);color:var(--dlg-ink,#1a1a1a)}
+dialog::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(4px)}
+.dlg{padding:32px;position:relative}.dlg h3{font-size:1.9rem;margin:4px 0 16px}
+.dlg .k{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--acc2,var(--acc))}
+.dlg label{display:grid;gap:5px;font-size:.82rem;font-weight:700;margin-top:12px}
+.dlg input,.dlg select,.dlg textarea{font:inherit;font-weight:400;padding:11px 13px;border:1px solid rgba(0,0,0,.18);border-radius:8px;background:#fff;color:#1a1a1a}
+.dlg .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlg .go{width:100%;margin-top:20px;padding:15px;border:0;border-radius:40px;background:var(--acc);color:var(--on-acc);font-weight:800;letter-spacing:.04em;text-decoration:none;display:block;text-align:center}
+.dlg .alt{width:100%;margin-top:10px;padding:13px;border:1px solid rgba(0,0,0,.2);border-radius:40px;background:none;display:block;text-align:center;text-decoration:none;font-weight:700}
+.dlg pre{white-space:pre-wrap;font:inherit;font-size:.92rem;background:rgba(0,0,0,.04);padding:14px;border-radius:8px;margin-top:10px}
+.dlg .x{position:absolute;right:14px;top:10px;font-size:1.7rem;background:none;border:0;opacity:.6}
+.dlg .err{color:#c0392b;font-size:.85rem;margin-top:10px}
+.dlg .hint{font-size:.78rem;opacity:.65;text-align:center;margin-top:10px}
+.callbar{display:none}
+.photos{padding:100px 0}
+.ph-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.ph-k{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:var(--acc2,var(--acc))}
+.ph-t{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05;margin:10px 0}
+.ph-p{max-width:52ch;opacity:.8}
+.ph-btn{display:inline-block;padding:15px 24px;border-radius:40px;background:var(--acc);color:var(--on-acc);font-weight:800;text-decoration:none;white-space:nowrap}
+.ph-btn:hover{filter:brightness(1.08)}
+.ph-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+.ph{position:relative;overflow:hidden;border-radius:var(--rad,14px);text-decoration:none;color:#fff;display:flex;align-items:flex-end;padding:18px;transition:transform .4s}
+.ph:nth-child(1){grid-column:span 2;grid-row:span 2}.ph:nth-child(6){grid-column:1/-1}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.6))}
+.ph:hover{transform:scale(1.02)}
+.ph-ic{position:absolute;right:16px;top:12px;font-size:2.6rem;z-index:1;transition:transform .5s}.ph:hover .ph-ic{transform:scale(1.2) rotate(-8deg)}
+.ph-l{position:relative;z-index:1}.ph-l b{display:block;font-size:1.2rem}.ph-l small{opacity:.85;font-size:.78rem}
+.ph-note{margin-top:16px;font-size:.82rem;opacity:.7}
+@media(max-width:900px){.ph-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.ph:nth-child(1){grid-column:span 2}}
+@media(max-width:900px){.nav{display:none}.burger{display:block}
+ .mnav.open{display:flex;flex-direction:column;gap:16px;padding:20px 4vw;position:fixed;left:0;right:0;top:var(--hdr,70px);z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
+ #carte-list,#moments,#services{grid-template-columns:1fr}.dlg .two{grid-template-columns:1fr}
+ .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45}
+ .callbar a,.callbar button{padding:16px;text-align:center;font-weight:800;text-decoration:none;border:0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+ .callbar a{background:var(--ink);color:var(--bg)}.callbar button{background:var(--acc);color:var(--on-acc)}
+ body{padding-bottom:56px}}
+
+.ci{list-style:none;display:grid;gap:14px}.ci li{display:grid;gap:2px}.ci b{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2,var(--acc))}.ci a{font-weight:700}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:var(--disp);font-weight:700}
+.eyebrow{display:flex;gap:14px;align-items:center;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--acc2);font-weight:800}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+h2{font-size:clamp(2.2rem,4.8vw,3.8rem);line-height:1.05;margin-top:16px}h2 em{font-style:normal;color:var(--acc2)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
+header.solid{background:var(--hdr-bg);backdrop-filter:blur(12px);border-color:var(--line)}
+header .in{height:84px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{text-decoration:none;line-height:1}.wordmark small{display:block;font-size:.56rem;letter-spacing:.42em;opacity:.7;margin-top:4px}
+.wordmark b{font-family:var(--disp);font-size:1.5rem;letter-spacing:.04em}
+.nav a,.nav button{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;background:none;border:0;color:inherit}
+.nav-cta{border:1px solid var(--line)!important;padding:11px 20px!important;border-radius:40px}
+.nav-cta:hover,.nav a:hover{color:var(--acc2)}
+.bloom{height:400vh;position:relative}.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.veil{position:absolute;inset:0;pointer-events:none;background:var(--veil)}
+.beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;will-change:opacity,transform}.beat.on{pointer-events:auto}
+.beat1{align-items:center;text-align:center}
+.beat1 .big{font-family:var(--disp);font-size:clamp(3.2rem,10vw,8.5rem);line-height:.95;letter-spacing:.02em}
+.beat1 .name{margin-top:22px;font-size:clamp(.8rem,1.6vw,1.05rem);letter-spacing:.5em;text-transform:uppercase;color:var(--acc2);padding-left:.5em}
+.beat h1,.beat .t{font-family:var(--disp);font-size:clamp(2.4rem,5.8vw,5rem);line-height:1.02;max-width:13ch;margin-top:18px}
+.beat h1 em,.beat .t em{font-style:normal;color:var(--acc2)}
+.beat .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.pill{display:inline-flex;padding:15px 26px;border-radius:40px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;text-decoration:none;border:0;transition:.3s}
+.pill-a{background:var(--acc);color:var(--on-acc)}.pill-a:hover{filter:brightness(1.1)}
+.pill-l{border:1px solid var(--line);background:none;color:inherit}.pill-l:hover{border-color:var(--acc2);color:var(--acc2)}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;opacity:.7;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue span{width:1px;height:44px;background:linear-gradient(var(--acc2),transparent);animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1)}100%{opacity:0}}
+.sec{padding:140px 0}
+.carte .g{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;margin-top:60px}
+.panel{position:sticky;top:120px;height:calc(100vh - 180px);max-height:600px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;background:var(--panel)}
+.panel .k{font-size:clamp(5rem,12vw,9rem);transition:opacity .4s,transform .6s}.panel .k.swap{opacity:0;transform:scale(.7) rotate(-10deg)}
+.panel .cnt{position:absolute;right:20px;top:16px;font-family:var(--disp);color:var(--acc2)}
+.panel .lbl{position:absolute;left:22px;bottom:18px;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.cat{padding:44px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .6s}.cat.on{opacity:1}.cat:last-child{border-bottom:1px solid var(--line)}
+.cat .n{font-size:.75rem;letter-spacing:.2em;color:var(--acc2);font-weight:800}
+.cat h3{font-size:2.3rem;margin:4px 0 10px}
+.cat .dish b{font-family:var(--disp);font-weight:600}
+.cat .more{margin-top:16px;background:none;border:0;color:var(--acc2);font-weight:800;font-size:.85rem;padding:0}
+.journee{background:var(--bg2)}
+.journee .g{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;margin-top:50px;align-items:start}
+#moments{grid-template-columns:1fr 1fr}
+.now-box{border:1px solid var(--line);padding:28px;border-radius:14px;background:var(--card)}
+.track-sec{height:300vh;position:relative}
+.track-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:84px}
+#occ-track{display:flex;gap:24px;padding-left:4vw;margin-top:40px;will-change:transform}
+.occ{flex:0 0 auto;width:clamp(280px,32vw,420px);min-height:min(54vh,440px);padding:36px;border:1px solid var(--line);border-radius:18px;background:var(--card);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.occ .ic{font-size:4.5rem;line-height:1}.occ h3{font-size:2rem;margin:auto 0 8px}.occ p{opacity:.8}
+.occ button{align-self:flex-start;margin-top:18px;background:none;border:0;color:var(--acc2);font-weight:800;padding:0}
+.occ.end{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}.occ.end button{color:var(--on-acc);text-decoration:underline}
+.prog{height:1px;background:var(--line);margin-top:30px}.prog i{display:block;height:100%;background:var(--acc2);transform-origin:left;transform:scaleX(0)}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0}
+.marq div{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite;font-family:var(--disp);font-size:clamp(1.4rem,3vw,2.3rem)}
+.marq span::after{content:"✦";color:var(--acc2);margin-left:46px;font-size:.7em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.infos .g{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:40px;margin-top:50px}
+.infos .map{border:1px solid var(--line);border-radius:14px}
+footer{padding:80px 0 40px;border-top:1px solid var(--line)}
+.bigfoot{font-family:var(--disp);text-align:center;font-size:clamp(3rem,13vw,11rem);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px var(--stroke);white-space:nowrap;line-height:1}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:.8rem;opacity:.85}
+@media(max-width:900px){.carte .g,.journee .g,.infos .g{grid-template-columns:1fr}.panel{position:relative;top:0;height:40vh}.occ{width:80vw}#moments{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.marq div,.cue span{animation:none}}
+
+:root{--bg:#14110e;--bg2:#1c1712;--ink:#f3e9d8;--acc:#ffb347;--on-acc:#14110e;--acc2:#e0703f;--line:rgba(243,233,216,.14);--card:#201a14;--disp:"DM Serif Display",Georgia,serif;--hdr-bg:rgba(20,17,14,.9);--veil:linear-gradient(90deg,rgba(20,17,14,.85),rgba(20,17,14,.15) 55%,transparent 70%),linear-gradient(180deg,rgba(20,17,14,.35),transparent 30%,transparent 72%,rgba(20,17,14,.92));--panel:radial-gradient(circle at 50% 38%,rgba(255,179,71,.45) 0 6%,rgba(255,179,71,.12) 22%,transparent 45%),#14110e;--stroke:rgba(255,179,71,.35);--dlg-bg:#fff}
+h1,h2,h3{font-weight:400}
+.beat1 .big{font-size:clamp(3.4rem,11vw,10rem);color:#ffe2b0;text-shadow:0 0 30px rgba(255,179,71,.45)}
+.beat1 .name{color:#8fb36a}
+.journee{background:#1a150f;background-image:radial-gradient(circle at 1px 1px,rgba(232,217,181,.07) 1px,transparent 0);background-size:14px 14px}
+.carte{background-image:linear-gradient(90deg,transparent 0 92%,rgba(138,59,38,.12) 92%),repeating-linear-gradient(0deg,#191410 0 26px,#1d1712 26px 28px)}
+.cat .dish .price{color:var(--acc)}
+.occ{background:linear-gradient(160deg,#2a2019,#1a1410)}
+.occ.end{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.occ.end button{color:#fff}
+.now-box{background:#201a14}
+.biere{margin-top:26px;border:8px solid #4a2f1f;background:#1b2420;padding:22px 24px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.biere b{display:block;font-family:"Caveat",cursive;font-size:2rem;color:#ffe2b0;line-height:1}
+.biere span{font-family:"Caveat",cursive;font-size:1.3rem;opacity:.85}
+.bigfoot{color:#ffe2b0;-webkit-text-stroke:0;text-shadow:0 0 30px rgba(255,179,71,.5)}
+.panel .k{filter:drop-shadow(0 0 30px rgba(255,179,71,.6))}
+
+</style>
+</head>
+<body>
+
+<header id="hdr"><div class="wrap in"><a class="wordmark" href="#"><b>Café Plaisance</b><small>BAR · BRASSERIE · PARIS 14</small></a><nav class="nav" aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#journee">La journée</a><a href="#groupes">Groupes & matchs</a><a href="#photos">Photos</a><a href="#infos">Infos</a><button class="nav-cta" data-resa>Réserver</button></nav>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button></div></header><nav class="mnav" id="mnav"><a href="#carte">La carte</a><a href="#journee">La journée</a><a href="#groupes">Groupes & matchs</a><a href="#photos">Photos</a><a href="#infos">Infos</a></nav>
+<main>
+<section class="bloom" id="bloom" aria-label="Animation d'accueil au défilement">
+ <div class="stage"><canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
+  <div class="beat beat1"><p class="big">Café Plaisance</p><p class="name">La verrière · rue d'Alésia · Paris 14</p></div>
+  <div class="beat wrap" style="left:0;right:0"><p class="eyebrow">Sous la verrière</p><h1>Les ampoules <em>s'allument une à une.</em></h1></div>
+  <div class="beat wrap" style="left:0;right:0"><p class="eyebrow">Banquette, bière du mois</p><p class="t">On s'installe, <em>et on reste.</em></p><div class="row"><button class="pill pill-a" data-resa>Réserver une table</button><a class="pill pill-l" href="#carte">Voir la carte</a></div></div>
+  <div class="cue" id="cue">Faites défiler<span></span></div>
+ </div>
+</section>
+
+<section class="sec carte" id="carte"><div class="wrap">
+ <p class="eyebrow reveal">La carte</p><h2 class="reveal">Une carte <em>généreuse</em></h2>
+ <div class="g"><div class="panel" aria-hidden="true"><span class="cnt" id="cnt">01 / 04</span><span class="k" id="pk">🍕</span><span class="lbl">Assiettes généreuses · à partager</span></div><div id="cats"></div></div>
+</div></section>
+
+<section class="sec journee" id="journee"><div class="wrap">
+ <p class="eyebrow reveal">De 6 h 30 à 2 h</p><h2 class="reveal">La verrière, <em>du matin au soir</em></h2>
+ <div class="g"><div id="moments"></div><aside class="now-box reveal"><span class="open-badge"></span><div id="maintenant" style="margin-top:14px"></div><h3 style="margin:24px 0 8px;font-size:1.2rem">Horaires</h3><table class="hours" id="horaires"></table><div class="biere"><b>La bière du mois</b><span>à découvrir sur l'ardoise du bar</span></div></aside></div>
+</div></section>
+
+<section class="track-sec" id="groupes"><div class="track-stage">
+ <div class="wrap"><p class="eyebrow">Groupes & matchs · jusqu'à 250 personnes</p><h2>On vous garde <em>une table</em></h2></div>
+ <div id="occ-track"></div>
+ <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
+</div></section>
+
+<section class="photos" id="photos"><div class="wrap">
+ <div class="ph-head reveal"><div><span class="ph-k">Photos</span><h2 class="ph-t">Le Plaisance en images</h2><p class="ph-p">Plus de 260 photos partagées par les clients sur la fiche Google du Café Plaisance : la terrasse, les assiettes, les soirées.</p></div>
+ <a class="ph-btn" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener">Voir toutes les photos sur Google ↗</a></div>
+ <div class="ph-grid"><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#ffcf4a,#e9973b 60%,#3b2a1a)"><span class="ph-ic">☀️</span><span class="ph-l"><b>La terrasse</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#6b4a2f,#2a1d14)"><span class="ph-ic">☕</span><span class="ph-l"><b>Le comptoir</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#ff7a2f,#a7341b 60%,#3b120a)"><span class="ph-ic">🍕</span><span class="ph-l"><b>Les pizzas</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#c98b3a,#6b3a12 60%,#22120a)"><span class="ph-ic">🍔</span><span class="ph-l"><b>Les burgers</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#2bb673,#0f4a30 60%,#071f14)"><span class="ph-ic">⚽</span><span class="ph-l"><b>Les soirées match</b><small>Voir sur Google ↗</small></span></a><a class="ph reveal" href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z/data=!4m6!3m5!1s0x47e6704bf88304bf:0x9c666dd06a8d8f01!8m2!3d48.8314061!4d2.3145697!16s%2Fg%2F1tfkvmh7?hl=fr" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#ff4fa3,#7a1f5a 60%,#25081b)"><span class="ph-ic">🍹</span><span class="ph-l"><b>Les cocktails</b><small>Voir sur Google ↗</small></span></a></div>
+ <p class="ph-note reveal">Les photos s'ouvrent sur la fiche Google du Café Plaisance. Note : 4,6 / 5 (837 avis, décembre 2026).</p>
+</div></section>
+<div class="marq" aria-hidden="true"><div><span>Pizzas</span><span>Burgers</span><span>Grillades</span><span>Couscous maison</span><span>Pintes</span><span>Cocktails</span><span>Matchs</span><span>Terrasse</span><span>Pizzas</span><span>Burgers</span><span>Grillades</span><span>Couscous maison</span><span>Pintes</span><span>Cocktails</span><span>Matchs</span><span>Terrasse</span></div></div>
+
+<section class="sec infos" id="infos"><div class="wrap">
+ <p class="eyebrow reveal">Infos pratiques</p><h2 class="reveal">Rue d'Alésia, <em>au métro Plaisance</em></h2>
+ <div class="g"><div class="reveal"><ul class="ci">
+ <li><b>Adresse</b><span>203 rue d'Alésia, 75014 Paris</span><a href="https://www.google.com/maps/dir/?api=1&destination=203+rue+d%27Al%C3%A9sia+75014+Paris" target="_blank" rel="noopener">Itinéraire →</a></li>
+ <li><b>Accès</b><span>Métro Plaisance (ligne 13), à deux pas</span></li>
+ <li><b>Téléphone</b><a href="tel:+33145429233">01 45 42 92 33</a></li>
+ <li><b>Avis</b><a href="https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z" target="_blank" rel="noopener">4,6 / 5 sur Google (837 avis)</a></li>
+</ul></div><ul id="services" class="reveal" style="grid-template-columns:1fr"></ul><iframe class="map" title="Plan d'accès Café Plaisance" loading="lazy" src="https://maps.google.com/maps?q=Cafe%20Plaisance%2C%20203%20rue%20d%27Al%C3%A9sia%2C%2075014%20Paris&z=16&output=embed"></iframe></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p class="bigfoot" aria-hidden="true">PLAISANCE</p><div class="in"><span>Café Plaisance · 203 rue d'Alésia, 75014 Paris · © <span class="year"></span></span><span class="credit">Maquette réalisée par <a href="https://ozvitrine.github.io/Oz-Vitrine/" target="_blank" rel="noopener">Oz-Vitrine</a> · <a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">▶ YouTube Oz Vitrine</a> · <a href="index.html">Toutes les propositions</a></span></div></div></footer>
+
+<dialog id="resa">
+ <form class="dlg" id="r-form" novalidate>
+  <button type="button" class="x" data-close aria-label="Fermer">×</button>
+  <span class="k">Réserver une table</span><h3>On vous garde une place</h3>
+  <label>Occasion<select id="r-occ"></select></label>
+  <div class="two"><label>Date<input type="date" id="r-date"></label><label>Heure<select id="r-heure"></select></label></div>
+  <div class="two"><label>Nombre de personnes<input type="number" id="r-pers" min="1" max="250" value="4"></label><label>Téléphone<input type="tel" id="r-tel" autocomplete="tel"></label></div>
+  <label>Prénom et nom<input id="r-nom" autocomplete="name"></label>
+  <label>Précisions (facultatif)<textarea id="r-msg" rows="2" placeholder="Terrasse, match à voir, gâteau d'anniversaire…"></textarea></label>
+  <p class="err" id="r-err" hidden>Merci d'indiquer le nombre de personnes, votre nom et votre téléphone.</p>
+  <button type="submit" class="go">Préparer ma réservation</button>
+  <p class="hint">Le bar confirme chaque réservation par téléphone.</p>
+ </form>
+ <div class="dlg" id="r-done" hidden>
+  <button type="button" class="x" data-close aria-label="Fermer">×</button>
+  <span class="k">Demande prête</span><h3>Plus qu'un coup de fil</h3>
+  <p>Appelez le bar pour confirmer votre table, votre récapitulatif est prêt.</p>
+  <pre id="r-recap"></pre>
+  <a class="go" href="tel:+33145429233">Appeler le 01 45 42 92 33</a>
+  <a class="alt" id="r-mail" hidden>Envoyer par e-mail</a>
+  <button type="button" class="alt" id="r-copy">Copier le récapitulatif</button>
+ </div>
+</dialog>
+<div class="callbar"><a href="tel:+33145429233">Appeler</a><button data-resa>Réserver</button></div>
+<script>
+/* =====================================================================
+   DONNÉES DU CAFÉ PLAISANCE — à mettre à jour ici
+   (relevées en décembre 2026 : Google Maps, Privateaser, Schlouk Map)
+   ===================================================================== */
+const BAR = {
+  nom: "Café Plaisance",
+  adresse: "203 rue d'Alésia, 75014 Paris",
+  tel: "01 45 42 92 33", telHref: "+33145429233",
+  metro: "Métro Plaisance (ligne 13), à deux pas",
+  email: "",            // ex. "contact@cafeleplaisance.fr" : ajoute l'envoi par e-mail dans la réservation
+  avis: "4,6 / 5 sur Google (837 avis, décembre 2026)",
+  google: "https://www.google.com/maps/place/Cafe+Plaisance/@48.8314061,2.3145697,17z",
+};
+
+// Horaires : [ouverture, fermeture] en heures décimales (fermeture après minuit : 26 = 2 h). Index 0 = dimanche.
+const HORAIRES = [[6.5,26],[6.5,26],[6.5,26],[6.5,26],[6.5,26],[6.5,26],[6.5,26]];
+const JOURS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const HAPPY = 17;     // happy hour à partir de 17 h
+
+// La carte : remplacer null par le prix (ex. "14 €")
+const CARTE = {
+  "Pizzas": [["Pizza burrata","Burrata crémeuse, tomates, basilic",null],["Pizza margherita","Tomate, mozzarella, basilic",null],["Pizza du moment","Selon l'humeur du chef",null]],
+  "Burgers & grillades": [["Burger maison","Pain brioché, cheddar, frites",null],["Viande grillée","Pièce du boucher, garniture au choix",null],["Couscous maison","La recette de la maison",null]],
+  "À partager": [["Planche de charcuterie","Pour l'apéro, à plusieurs",null],["Planche mixte","Charcuterie et fromages",null],["Tapas","Petites assiettes à partager",null]],
+  "Au bar": [["Pinte de bière","Prix doux pendant l'happy hour",null],["Cocktails","Classiques et créations de la maison",null],["Vins","Au verre ou à la bouteille",null],["Café, thé, chocolat","Dès 6 h 30",null]],
+};
+
+const MOMENTS = [
+  { h:6.5,  t:"Le café du matin", d:"Dès 6 h 30, le comptoir s'allume : café serré, croissant et journal avant le métro.", ic:"☕" },
+  { h:12,   t:"Le déjeuner", d:"Pizzas, burgers, grillades et couscous maison, des assiettes généreuses qui calent bien.", ic:"🍕" },
+  { h:17,   t:"L'happy hour", d:"À partir de 17 h, la terrasse se remplit : pintes, cocktails et planches à partager.", ic:"🍻" },
+  { h:21,   t:"La soirée", d:"Matchs sur écrans, playlists latinas qui montent en intensité, jusqu'à 2 h du matin.", ic:"⚽" },
+];
+
+const OCCASIONS = ["Afterwork","Anniversaire","Pot de départ","Match entre amis","EVG / EVJF","Soirée d'entreprise","Juste une table"];
+
+const SERVICES = [
+  ["Terrasse","Pour les beaux jours, en plein rue d'Alésia"],
+  ["Écrans géants","Les grands matchs en direct"],
+  ["Groupes","Réservation jusqu'à 250 personnes"],
+  ["Happy hour","Tous les jours à partir de 17 h"],
+  ["Ouvert 7j/7","De 6 h 30 à 2 h du matin"],
+  ["Vestiaire","Pour les soirées d'hiver"],
+];
+
+/* ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=h=>{h=h%24;const m=Math.round((h%1)*60);return `${Math.floor(h)} h${m?" "+String(m).padStart(2,"0"):""}`};
+
+function nowState(){
+  const n=new Date(), d=n.getDay(), h=n.getHours()+n.getMinutes()/60;
+  const today=HORAIRES[d], yest=HORAIRES[(d+6)%7];
+  const open=(today&&h>=today[0]&&h<today[1])||(yest&&yest[1]>24&&h<yest[1]-24);
+  let moment=MOMENTS[0]; MOMENTS.forEach(m=>{if(h>=m.h)moment=m}); if(h<MOMENTS[0].h) moment=MOMENTS[3];
+  return {open,h,d,moment,happy:open&&h>=HAPPY};
+}
+
+function renderCommon(){
+  // Ouvert / fermé + moment de la journée
+  const st=nowState();
+  $$(".open-badge").forEach(b=>b.innerHTML=`<i class="dot ${st.open?"on":""}"></i>${st.open?(st.happy?"Ouvert · happy hour en cours":"Ouvert · jusqu'à 2 h"):"Fermé · ouvre à 6 h 30"}`);
+  const M=$("#maintenant"); if(M){const m=st.moment;M.innerHTML=`<span class="m-k">En ce moment au Plaisance</span><span class="m-ic">${m.ic}</span><b>${m.t}</b><p>${m.d}</p>`}
+
+  // Horaires
+  const H=$("#horaires"); if(H) H.innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===st.d?"today":""}"><td>${JOURS[i]}</td><td>${HORAIRES[i]?fmt(HORAIRES[i][0])+" – "+fmt(HORAIRES[i][1]):"Fermé"}</td></tr>`).join("");
+
+  // Moments de la journée
+  const MO=$("#moments"); if(MO) MO.innerHTML=MOMENTS.map((m,i)=>`<article class="mo ${m===st.moment?"now":""}"><span class="mo-h">${fmt(m.h)}</span><span class="mo-ic">${m.ic}</span><h3>${m.t}</h3><p>${m.d}</p></article>`).join("");
+
+  // La carte (onglets)
+  const cats=Object.keys(CARTE), T=$("#carte-tabs"), L=$("#carte-list");
+  function carte(cat){
+    if(T) T.innerHTML=cats.map(c=>`<button class="tab ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("");
+    if(L) L.innerHTML=CARTE[cat].map(([n,d,p])=>`<div class="dish"><div><b>${n}</b><small>${d}</small></div><span class="dots"></span><span class="price">${p??"— €"}</span></div>`).join("");
+    $$("#carte-tabs .tab").forEach(b=>b.onclick=()=>carte(b.dataset.cat));
+  }
+  if(T||L) carte(cats[0]);
+
+  const S=$("#services"); if(S) S.innerHTML=SERVICES.map(([t,d],i)=>`<li><span class="s-n">${String(i+1).padStart(2,"0")}</span><b>${t}</b><small>${d}</small></li>`).join("");
+
+  // Réservation
+  const O=$("#r-occ"); if(O) O.innerHTML=OCCASIONS.map(o=>`<option>${o}</option>`).join("");
+  const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const D=$("#r-date"); if(D){D.min=iso(new Date());D.value=iso(new Date())}
+  const HS=$("#r-heure"); if(HS){const o=[];for(let h=7;h<=24;h+=.5)o.push(`<option ${h===19?"selected":""}>${fmt(h)}</option>`);HS.innerHTML=o.join("")}
+  const dlg=$("#resa");
+  document.addEventListener("click",e=>{
+    const t=e.target.closest("[data-resa]"); if(t&&dlg){e.preventDefault();$("#r-form").hidden=false;$("#r-done").hidden=true;if(t.dataset.resa&&O)O.value=t.dataset.resa;window.lenis?.stop();dlg.showModal()}
+    if(e.target.closest("[data-close]")) e.target.closest("dialog")?.close();
+  });
+  dlg?.addEventListener("close",()=>window.lenis?.start());
+  dlg?.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+  $("#r-form")?.addEventListener("submit",e=>{
+    e.preventDefault();
+    const v=id=>($("#"+id)?.value||"").trim();
+    if(!v("r-nom")||!v("r-tel")||!v("r-pers")){ $("#r-err").hidden=false; return } $("#r-err").hidden=true;
+    const dl=new Date(v("r-date")+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+    const recap=`Réservation – Café Plaisance\nOccasion : ${v("r-occ")}\nLe ${dl} à ${v("r-heure")}\nNombre de personnes : ${v("r-pers")}\nNom : ${v("r-nom")}\nTéléphone : ${v("r-tel")}${v("r-msg")?"\nPrécisions : "+v("r-msg"):""}`;
+    $("#r-recap").textContent=recap;
+    const m=$("#r-mail"); if(m&&BAR.email){m.href=`mailto:${BAR.email}?subject=${encodeURIComponent("Réservation – "+v("r-occ"))}&body=${encodeURIComponent(recap)}`;m.hidden=false}
+    $("#r-copy").onclick=()=>navigator.clipboard?.writeText(recap).then(()=>$("#r-copy").textContent="Récapitulatif copié ✓");
+    $("#r-form").hidden=true; $("#r-done").hidden=false;
+  });
+
+  $$(".year").forEach(y=>y.textContent=new Date().getFullYear());
+}
+document.addEventListener("DOMContentLoaded",renderCommon);
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  $$(".reveal").forEach(el=>io.observe(el));
+  const b=$("#burger"); if(b) b.onclick=()=>{const n=$("#mnav");n.classList.toggle("open");b.setAttribute("aria-expanded",n.classList.contains("open"))};
+  $$("#mnav a").forEach(a=>a.onclick=()=>$("#mnav").classList.remove("open"));
+});
+
+const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.addEventListener("load",()=>{if(!reduceM&&window.Lenis){window.lenis=new Lenis({duration:1.2});const r=t=>{window.lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute("href").length<2)return;const el=document.querySelector(a.getAttribute("href"));if(!el)return;e.preventDefault();$("#mnav")?.classList.remove("open");window.lenis?window.lenis.scrollTo(el,{offset:-60}):el.scrollIntoView({behavior:"smooth"})});
+const ICONS={"Pizzas":"🍕","Burgers & grillades":"🍔","À partager":"🧀","Au bar":"🍸"};
+const OCC=[["🍻","Afterwork","La terrasse à 17 h, l'happy hour et les planches à partager."],["⚽","Les matchs","Les grandes affiches en direct sur écrans, l'ambiance des grands soirs."],["🎂","Anniversaires","Votre gâteau est le bienvenu, on s'occupe du reste."],["🥂","Pots de départ","Pour dire au revoir à un collègue comme il se doit."],["🎉","EVG · EVJF","Une soirée qui monte en intensité, playlists latinas comprises."],["🏢","Soirées d'entreprise","Jusqu'à 250 personnes, sur réservation."]];
+document.addEventListener("DOMContentLoaded",()=>{
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  // La carte en catégories + panneau fixe
+  const cats=Object.keys(CARTE);
+  $("#cats").innerHTML=cats.map((c,i)=>`<article class="cat" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><h3>${c}</h3>${CARTE[c].map(([n,d,p])=>`<div class="dish"><div><b>${n}</b><small>${d}</small></div><span class="dots"></span><span class="price">${p??"— €"}</span></div>`).join("")}<button class="more" data-resa>Réserver une table →</button></article>`).join("");
+  const catEls=$$(".cat");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;catEls.forEach((c,j)=>c.classList.toggle("on",i===j));
+    const k=$("#pk");k.classList.add("swap");setTimeout(()=>{k.textContent=ICONS[cats[i]]||"🍽";k.classList.remove("swap")},220);$("#cnt").textContent=`${String(i+1).padStart(2,"0")} / ${String(cats.length).padStart(2,"0")}`}),{rootMargin:"-45% 0px -45% 0px"});
+  catEls.forEach(c=>io.observe(c)); catEls[0]?.classList.add("on");
+  // Piste horizontale des occasions
+  $("#occ-track").innerHTML=OCC.map(([ic,t,d])=>`<article class="occ"><span class="ic">${ic}</span><h3>${t}</h3><p>${d}</p><button data-resa="${t==="Les matchs"?"Match entre amis":t==="Anniversaires"?"Anniversaire":t==="Pots de départ"?"Pot de départ":t==="EVG · EVJF"?"EVG / EVJF":t==="Soirées d'entreprise"?"Soirée d'entreprise":"Afterwork"}">Réserver →</button></article>`).join("")+
+    `<article class="occ end"><span class="ic">📞</span><h3>On vous garde une table ?</h3><p>Réservez en deux clics, le bar confirme par téléphone.</p><button data-resa>Réserver maintenant →</button></article>`;
+  // Hero : séquence dessinée au défilement
+  const cv=$("#cv"),cx=cv.getContext("2d");let W,H,last=-1;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);last=-1;if(window.setupScene)setupScene()};
+  addEventListener("resize",size);
+  
+  window.ANIMATED=true;
+  let seed=31;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  let bulbs=[],plants=[],bricks=[];
+  window.setupScene=()=>{seed=31;bulbs=[];plants=[];bricks=[];
+    const n=W<900?9:16;
+    for(let i=0;i<n;i++){const x=W*(.36+.62*(i+.5)/n)+(rnd()-.5)*W*.03;bulbs.push({x,len:H*(.18+rnd()*.32),t:.05+(i/n)*.55+rnd()*.08,ph:rnd()*6.3})}
+    for(let i=0;i<(W<900?4:7);i++){plants.push({x:W*(.4+.56*rnd()),len:H*(.12+rnd()*.14),t:.15+rnd()*.5,ph:rnd()*6.3,leaves:Array.from({length:14},()=>({a:rnd(),s:rnd()}))})}
+    const bw=W*.045,bh=H*.03;for(let r=0;r*bh<H;r++)for(let c=-1;c*bw<W*.22;c++)bricks.push({x:W*.8+c*bw+(r%2?bw/2:0),y:r*bh,w:bw-3,h:bh-3,k:rnd()});
+  };
+  function draw(p,t){
+    const lit=clamp(p*1.6);
+    // fond : nuit qui se réchauffe
+    const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${16+lit*14},${14+lit*8},${12+lit*4})`);g.addColorStop(1,"#0c0a08");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    // mur de briques à droite, éclairé par les ampoules
+    bricks.forEach(b=>{cx.fillStyle=`rgba(${120+b.k*30},${48+b.k*14},${30+b.k*8},${.25+.55*lit})`;cx.fillRect(b.x,b.y,b.w,b.h)});
+    // verrière : poutres noires
+    cx.strokeStyle="rgba(0,0,0,.85)";cx.lineWidth=Math.max(6,W*.007);
+    for(let i=0;i<9;i++){const x=W*(.3+i*.09);cx.beginPath();cx.moveTo(x,0);cx.lineTo(W*.55+(x-W*.55)*1.6,H*.28);cx.stroke()}
+    cx.beginPath();cx.moveTo(0,H*.28);cx.lineTo(W,H*.28);cx.stroke();
+    cx.fillStyle="rgba(140,170,200,.05)";cx.fillRect(0,0,W,H*.28);
+    // halos des ampoules
+    bulbs.forEach((b,i)=>{const on=clamp((p-b.t)/.06),sw=Math.sin(t/1400+b.ph)*W*.004,x=b.x+sw,y=b.len;
+      if(on>0){const rg=cx.createRadialGradient(x,y,0,x,y,H*.32);rg.addColorStop(0,`rgba(255,175,70,${.28*on})`);rg.addColorStop(1,"rgba(255,175,70,0)");cx.fillStyle=rg;cx.fillRect(x-H*.32,y-H*.32,H*.64,H*.64)}});
+    // plantes suspendues
+    plants.forEach(pl=>{const gr=clamp((p-pl.t)/.35),sw=Math.sin(t/1700+pl.ph)*W*.003,x=pl.x+sw;
+      cx.strokeStyle="rgba(30,25,20,.9)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(pl.x,0);cx.lineTo(x,pl.len);cx.stroke();
+      cx.fillStyle="#3b2d22";cx.beginPath();cx.ellipse(x,pl.len,W*.018,H*.022,0,0,Math.PI);cx.fill();
+      pl.leaves.forEach((l,k)=>{const d=gr*H*.18*l.a,lx=x+(l.s-.5)*W*.05*(.5+d/(H*.18)),ly=pl.len+d;cx.fillStyle=`rgba(${70+l.s*40},${110+l.s*50},${50},${.5+.5*lit})`;cx.beginPath();cx.ellipse(lx,ly,W*.006+3,H*.009+2,l.s*3,0,7);cx.fill()})});
+    // ampoules à filament
+    bulbs.forEach(b=>{const on=clamp((p-b.t)/.06),sw=Math.sin(t/1400+b.ph)*W*.004,x=b.x+sw,y=b.len,r=Math.max(7,W*.008);
+      cx.strokeStyle="rgba(10,8,6,.95)";cx.lineWidth=1.4;cx.beginPath();cx.moveTo(b.x,0);cx.lineTo(x,y-r*1.6);cx.stroke();
+      cx.fillStyle="#1a1410";cx.fillRect(x-r*.45,y-r*1.7,r*.9,r*.6);
+      cx.fillStyle=on>0?`rgba(255,${190+40*on},${120+60*on},${.35+.6*on})`:"rgba(120,110,95,.35)";if(on>0){cx.shadowColor="#ffb347";cx.shadowBlur=25*on}
+      cx.beginPath();cx.ellipse(x,y,r*.75,r*1.05,0,0,7);cx.fill();cx.shadowBlur=0;
+      if(on>0){cx.strokeStyle=`rgba(255,240,200,${on})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(x-r*.3,y+r*.3);for(let k=0;k<5;k++)cx.lineTo(x-r*.3+k*r*.15,y-r*.2+(k%2?r*.25:0));cx.stroke()}});
+    // banquette terracotta et chaises en rotin
+    const by=H*.8,ap=clamp((p-.25)/.35);
+    cx.fillStyle=`rgba(200,90,50,${.3+.65*ap})`;cx.beginPath();cx.roundRect?cx.roundRect(W*.62,by,W*.36,H*.12,14):cx.rect(W*.62,by,W*.36,H*.12);cx.fill();
+    cx.fillStyle=`rgba(160,65,35,${.3+.6*ap})`;cx.fillRect(W*.62,by-H*.1,W*.36,H*.1);
+    for(let i=0;i<4;i++){const cxp=W*(.44+i*.07),cy=H*.86;cx.strokeStyle=`rgba(200,160,100,${.25+.6*ap})`;cx.lineWidth=Math.max(3,W*.003);cx.beginPath();cx.arc(cxp,cy-H*.06,W*.022,Math.PI,0);cx.stroke();
+      cx.fillStyle=`rgba(232,217,181,${.2+.5*ap})`;cx.fillRect(cxp-W*.022,cy-H*.02,W*.044,H*.012);cx.fillStyle="rgba(20,16,12,.9)";cx.fillRect(cxp-W*.003,cy-H*.01,W*.006,H*.08)}
+    // table et pinte
+    cx.fillStyle="#0e0b09";cx.fillRect(W*.5,H*.84,W*.1,H*.015);cx.fillRect(W*.548,H*.855,W*.006,H*.12);
+    if(p>.55){const f=clamp((p-.55)/.25);cx.fillStyle=`rgba(255,190,80,${.85*f})`;cx.fillRect(W*.535,H*.84-H*.06*f,W*.016,H*.06*f);cx.fillStyle=`rgba(255,250,235,${f})`;cx.fillRect(W*.535,H*.84-H*.06*f-4,W*.016,5)}
+  }
+
+  size();
+  const bloom=$("#bloom"),beats=$$(".beat"),WIN=[[-.1,0,.16,.26],[.3,.4,.54,.64],[.7,.8,1.1,1.2]];
+  const tsec=$("#groupes"),track=$("#occ-track");
+  (function loop(t){
+    const r=bloom.getBoundingClientRect(),p=clamp(-r.top/(bloom.offsetHeight-innerHeight));
+    if(Math.abs(p-last)>.0005||window.ANIMATED){last=p;draw(p,t||0);
+      beats.forEach((b,i)=>{const[a,s,e,z]=WIN[i];const o=p<s?clamp((p-a)/(s-a)):p>e?1-clamp((p-e)/(z-e)):1;b.style.opacity=o;b.style.transform=`translateY(${p<s?(1-o)*40:p>e?-(1-o)*40:0}px)`;b.classList.toggle("on",o>.6)});
+      $("#cue").style.opacity=1-clamp(p*8)}
+    const tr=tsec.getBoundingClientRect(),tp=clamp(-tr.top/(tsec.offsetHeight-innerHeight));
+    track.style.transform=`translateX(${-tp*Math.max(0,track.scrollWidth-innerWidth+innerWidth*.08)}px)`;$("#prog").style.transform=`scaleX(${tp})`;
+    $("#hdr").classList.toggle("solid",scrollY>innerHeight*.6);
+    requestAnimationFrame(loop)})();
+});
+
+</script>
+</body>
+</html>
