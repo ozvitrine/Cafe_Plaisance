@@ -7,7 +7,7 @@
 <title>Café Plaisance · La verrière · Paris 14e</title>
 <meta name="description" content="Café Plaisance, bar-brasserie de quartier au 203 rue d'Alésia, Paris 14e : ouvert 7j/7 de 6 h 30 à 2 h, terrasse, happy hour dès 17 h, pizzas, burgers, grillades, matchs sur écrans, groupes jusqu'à 250 personnes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rye&family=Caveat:wght@600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Café Plaisance","telephone":"+33145429233","servesCuisine":["Pizzas","Burgers","Grillades"],"openingHours":"Mo-Su 06:30-02:00","address":{"@type":"PostalAddress","streetAddress":"203 rue d'Alésia","postalCode":"75014","addressLocality":"Paris","addressCountry":"FR"}}</script>
 <style>
@@ -147,14 +147,27 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 @media(max-width:900px){.carte .g,.journee .g,.infos .g{grid-template-columns:1fr}.panel{position:relative;top:0;height:40vh}.occ{width:80vw}#moments{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.marq div,.cue span{animation:none}}
 
-:root{--bg:#14110e;--bg2:#1c1712;--ink:#f3e9d8;--acc:#ffb347;--on-acc:#14110e;--acc2:#e0703f;--line:rgba(243,233,216,.14);--card:#201a14;--disp:"DM Serif Display",Georgia,serif;--hdr-bg:rgba(20,17,14,.9);--veil:linear-gradient(90deg,rgba(20,17,14,.85),rgba(20,17,14,.15) 55%,transparent 70%),linear-gradient(180deg,rgba(20,17,14,.35),transparent 30%,transparent 72%,rgba(20,17,14,.92));--panel:radial-gradient(circle at 50% 38%,rgba(255,179,71,.45) 0 6%,rgba(255,179,71,.12) 22%,transparent 45%),#14110e;--stroke:rgba(255,179,71,.35);--dlg-bg:#fff}
+:root{--bg:#14110e;--bg2:#1c1712;--ink:#f3e9d8;--acc:#ffb347;--on-acc:#14110e;--acc2:#e0703f;--line:rgba(243,233,216,.14);--card:#201a14;--disp:"DM Serif Display",Georgia,serif;--hdr-bg:rgba(20,17,14,.9);--veil:linear-gradient(90deg,rgba(20,17,14,.85),rgba(20,17,14,.15) 55%,transparent 70%),linear-gradient(180deg,rgba(20,17,14,.35),transparent 30%,transparent 72%,rgba(20,17,14,.92));--panel:radial-gradient(circle at 50% 45%,transparent 0 30%,rgba(20,17,14,.85) 31%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23111'/%3E%3Cpath d='M0 20 L30 5 L60 25 L95 8 L120 22 M10 60 L40 45 L70 62 L100 40 L120 58 M0 95 L35 80 L65 100 L90 78 L120 96 M30 5 L40 45 L35 80 M60 25 L70 62 L65 100 M95 8 L100 40 L90 78' stroke='%23e8e2d4' stroke-width='3' fill='none'/%3E%3C/svg%3E") 0 0/90px 90px;--stroke:rgba(255,179,71,.35);--dlg-bg:#fff}
 h1,h2,h3{font-weight:400}
-.beat1 .big{font-size:clamp(3.4rem,11vw,10rem);color:#ffe2b0;text-shadow:0 0 30px rgba(255,179,71,.45)}
-.beat1 .name{color:#8fb36a}
+.sign{position:relative;width:min(860px,92vw);padding:clamp(22px,4vw,46px) clamp(20px,5vw,70px);text-align:center;color:#efe3c4;font-family:"Rye","DM Serif Display",serif;
+ background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.08),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.35),transparent 55%),linear-gradient(160deg,#3f6f66,#2c534c 60%,#22433d);
+ border:3px solid #c9b48a;outline:6px solid #1c2f2b;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.sign::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.s-le{font-size:clamp(1.4rem,3vw,2.4rem);line-height:1;text-align:left;margin-left:8%}
+.s-name{font-size:clamp(2.8rem,9vw,7.2rem);line-height:.95;letter-spacing:.04em;text-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.s-sub{font-size:clamp(1.1rem,2.6vw,2rem);letter-spacing:.18em;margin-top:6px}
+.s-addr{font-size:clamp(1.2rem,3vw,2.3rem);margin-top:8px;color:#f6e9c8}
+.s-ev{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(.65rem,1.2vw,.9rem);letter-spacing:.4em;text-transform:uppercase;margin-top:12px;opacity:.85}
+.s-beer,.s-liq{position:absolute;top:14px;font-size:clamp(1rem,2.2vw,1.7rem);opacity:.9}.s-beer{left:18px}.s-liq{right:18px}
+.s-time{position:absolute;left:14px;bottom:12px;font-family:"Caveat",cursive;font-size:clamp(1.1rem,2vw,1.6rem);transform:rotate(-10deg);opacity:.85}
+@media(max-width:640px){.s-beer,.s-liq,.s-time{display:none}}
 .journee{background:#1a150f;background-image:radial-gradient(circle at 1px 1px,rgba(232,217,181,.07) 1px,transparent 0);background-size:14px 14px}
 .carte{background-image:linear-gradient(90deg,transparent 0 92%,rgba(138,59,38,.12) 92%),repeating-linear-gradient(0deg,#191410 0 26px,#1d1712 26px 28px)}
 .cat .dish .price{color:var(--acc)}
 .occ{background:linear-gradient(160deg,#2a2019,#1a1410)}
+.occ:nth-child(odd){background:linear-gradient(160deg,#2f534c,#1a2a27)}
+.carte .eyebrow,.journee .eyebrow{color:#8fc2b5}
 .occ.end{background:var(--acc2);border-color:var(--acc2);color:#fff}
 .occ.end button{color:#fff}
 .now-box{background:#201a14}
@@ -173,7 +186,7 @@ h1,h2,h3{font-weight:400}
 <main>
 <section class="bloom" id="bloom" aria-label="Animation d'accueil au défilement">
  <div class="stage"><canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
-  <div class="beat beat1"><p class="big">Café Plaisance</p><p class="name">La verrière · rue d'Alésia · Paris 14</p></div>
+  <div class="beat beat1"><div class="sign"><span class="s-beer">Beer</span><span class="s-liq">Liqueur</span><p class="s-le">Le</p><p class="s-name">PLAISANCE</p><p class="s-sub">Bar · Brasserie</p><p class="s-addr">203 rue d'Alésia</p><p class="s-ev">Pour tout événement</p><span class="s-time">Time to drink</span></div></div>
   <div class="beat wrap" style="left:0;right:0"><p class="eyebrow">Sous la verrière</p><h1>Les ampoules <em>s'allument une à une.</em></h1></div>
   <div class="beat wrap" style="left:0;right:0"><p class="eyebrow">Banquette, bière du mois</p><p class="t">On s'installe, <em>et on reste.</em></p><div class="row"><button class="pill pill-a" data-resa>Réserver une table</button><a class="pill pill-l" href="#carte">Voir la carte</a></div></div>
   <div class="cue" id="cue">Faites défiler<span></span></div>
@@ -419,6 +432,13 @@ document.addEventListener("DOMContentLoaded",()=>{
     cx.fillStyle=`rgba(160,65,35,${.3+.6*ap})`;cx.fillRect(W*.62,by-H*.1,W*.36,H*.1);
     for(let i=0;i<4;i++){const cxp=W*(.44+i*.07),cy=H*.86;cx.strokeStyle=`rgba(200,160,100,${.25+.6*ap})`;cx.lineWidth=Math.max(3,W*.003);cx.beginPath();cx.arc(cxp,cy-H*.06,W*.022,Math.PI,0);cx.stroke();
       cx.fillStyle=`rgba(232,217,181,${.2+.5*ap})`;cx.fillRect(cxp-W*.022,cy-H*.02,W*.044,H*.012);cx.fillStyle="rgba(20,16,12,.9)";cx.fillRect(cxp-W*.003,cy-H*.01,W*.006,H*.08)}
+    // comptoir en tôle verte et rouille
+    const cxL=W*.3,cw=W*.16,cTop=H*.62;for(let i=0;i<14;i++){cx.fillStyle=i%2?`rgba(70,105,80,${.35+.5*ap})`:`rgba(150,95,45,${.3+.5*ap})`;cx.fillRect(cxL+i*cw/14,cTop,cw/14+1,H*.3)}
+    cx.fillStyle="rgba(15,12,10,.9)";cx.fillRect(cxL-6,cTop-8,cw+12,10);
+    // four à pizza en mosaïque noire et blanche
+    const ox=W*(W<900?.2:.22),oy=H*.92,orr=Math.min(W,H)*.13;cx.save();cx.beginPath();cx.arc(ox,oy,orr,Math.PI,0);cx.closePath();cx.fillStyle="#0d0d0d";cx.fill();cx.clip();
+    cx.strokeStyle=`rgba(232,226,212,${.25+.6*ap})`;cx.lineWidth=2;for(let i=0;i<46;i++){const a=Math.PI+((i*.37)%1)*Math.PI,r=orr*((i*.61)%1);const x=ox+Math.cos(a)*r,y=oy+Math.sin(a)*r;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+orr*.18*Math.cos(a+1),y+orr*.18*Math.sin(a+1));cx.lineTo(x+orr*.2*Math.cos(a+2.2),y+orr*.2*Math.sin(a+2.2));cx.stroke()}
+    cx.restore();cx.fillStyle=`rgba(255,120,40,${.25+.6*ap})`;cx.beginPath();cx.ellipse(ox,oy-orr*.12,orr*.32,orr*.18,0,Math.PI,0);cx.fill();
     // table et pinte
     cx.fillStyle="#0e0b09";cx.fillRect(W*.5,H*.84,W*.1,H*.015);cx.fillRect(W*.548,H*.855,W*.006,H*.12);
     if(p>.55){const f=clamp((p-.55)/.25);cx.fillStyle=`rgba(255,190,80,${.85*f})`;cx.fillRect(W*.535,H*.84-H*.06*f,W*.016,H*.06*f);cx.fillStyle=`rgba(255,250,235,${f})`;cx.fillRect(W*.535,H*.84-H*.06*f-4,W*.016,5)}
