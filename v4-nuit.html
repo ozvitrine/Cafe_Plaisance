@@ -149,7 +149,12 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 
 :root{--bg:#08060f;--bg2:#100c1d;--ink:#f6f0ff;--acc:#ffd23f;--on-acc:#120d24;--acc2:#ff4fa3;--line:rgba(246,240,255,.15);--card:rgba(255,255,255,.04);--disp:"Bricolage Grotesque",system-ui,sans-serif;--hdr-bg:rgba(8,6,15,.88);--veil:linear-gradient(90deg,rgba(8,6,15,.85),transparent 60%),linear-gradient(180deg,rgba(8,6,15,.4),transparent 30%,transparent 70%,rgba(8,6,15,.92));--panel:radial-gradient(circle at 50% 45%,rgba(255,79,163,.3),transparent 55%),#08060f;--stroke:rgba(255,79,163,.35);--dlg-bg:#fff}
 .beat .t,.beat h1{font-size:clamp(2.2rem,4.8vw,4.3rem)}
-.beat1 .big{color:#fff;text-shadow:0 0 18px rgba(255,79,163,.9),0 0 40px rgba(255,79,163,.6)}
+.beat1 .big{font-size:clamp(3.6rem,14.5vw,14rem);letter-spacing:.03em;color:#ffe6f3;text-shadow:0 0 4px #fff,0 0 12px #ff4fa3,0 0 28px #ff4fa3,0 0 60px #ff4fa3,0 0 110px rgba(255,79,163,.7);animation:neon 5s infinite}
+.beat1 .name{font-size:clamp(.9rem,1.8vw,1.25rem);color:#3ee0d0;text-shadow:0 0 8px #3ee0d0,0 0 22px rgba(62,224,208,.6)}
+@keyframes neon{0%,18%,22%,25%,53%,57%,100%{opacity:1;text-shadow:0 0 4px #fff,0 0 12px #ff4fa3,0 0 28px #ff4fa3,0 0 60px #ff4fa3,0 0 110px rgba(255,79,163,.7)}20%,24%,55%{opacity:.55;text-shadow:none}}
+.bigfoot.neon{color:#ffe6f3;-webkit-text-stroke:0;font-size:clamp(3.6rem,15vw,13rem);text-shadow:0 0 4px #fff,0 0 12px #ff4fa3,0 0 30px #ff4fa3,0 0 70px #ff4fa3,0 0 120px rgba(255,79,163,.6);animation:neon 6s infinite 1s;padding:30px 0}
+footer:has(.neon){background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(255,79,163,.18),transparent 70%)}
+@media (prefers-reduced-motion:reduce){.beat1 .big,.bigfoot.neon{animation:none}}
 .dish .price{color:var(--acc)}
 
 </style>
@@ -202,7 +207,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 </ul></div><ul id="services" class="reveal" style="grid-template-columns:1fr"></ul><iframe class="map" title="Plan d'accès Café Plaisance" loading="lazy" src="https://maps.google.com/maps?q=Cafe%20Plaisance%2C%20203%20rue%20d%27Al%C3%A9sia%2C%2075014%20Paris&z=16&output=embed"></iframe></div>
 </div></section>
 </main>
-<footer><div class="wrap"><p class="bigfoot" aria-hidden="true">PLAISANCE</p><div class="in"><span>Café Plaisance · 203 rue d'Alésia, 75014 Paris · © <span class="year"></span></span><span class="credit">Maquette réalisée par <a href="https://ozvitrine.github.io/Oz-Vitrine/" target="_blank" rel="noopener">Oz-Vitrine</a> · <a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">▶ YouTube Oz Vitrine</a> · <a href="index.html">Toutes les propositions</a></span></div></div></footer>
+<footer><div class="wrap"><p class="bigfoot neon" aria-hidden="true">PLAISANCE</p><div class="in"><span>Café Plaisance · 203 rue d'Alésia, 75014 Paris · © <span class="year"></span></span><span class="credit">Maquette réalisée par <a href="https://ozvitrine.github.io/Oz-Vitrine/" target="_blank" rel="noopener">Oz-Vitrine</a> · <a href="https://www.youtube.com/@OzVitrine" target="_blank" rel="noopener">▶ YouTube Oz Vitrine</a> · <a href="index.html">Toutes les propositions</a></span></div></div></footer>
 
 <dialog id="resa">
  <form class="dlg" id="r-form" novalidate>
