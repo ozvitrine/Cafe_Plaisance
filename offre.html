@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Offre Oz-Vitrine · Site web du Café Plaisance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rye&family=Caveat:wght@600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110e;--bg2:#1c1712;--card:#201a14;--ink:#f3e9d8;--mut:rgba(243,233,216,.7);--acc:#ffb347;--acc2:#e0703f;--teal:#2f534c;--line:rgba(243,233,216,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6}
+a{color:inherit}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:"DM Serif Display",serif;font-size:1.5rem}
+.brand small{display:block;font-family:Manrope;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line)}
+.pill-a{background:var(--acc);color:#14110e;border-color:var(--acc)}
+.pill-w{background:#25d366;color:#0b2a17;border-color:#25d366}
+.hero{padding:clamp(60px,9vw,110px) 0 60px;background:radial-gradient(ellipse at 80% 0%,rgba(255,179,71,.18),transparent 55%)}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--acc2)}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;margin:16px 0 20px;max-width:16ch}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+.lead{font-size:1.15rem;color:var(--mut);max-width:58ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+section{padding:70px 0;border-top:1px solid var(--line)}
+h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;margin:12px 0 30px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 30px;position:relative}
+.price.main{background:linear-gradient(160deg,#2f534c,#1a2a27);border-color:#4d7a70}
+.price .tag{position:absolute;top:-13px;left:28px;background:var(--acc);color:#14110e;font-weight:800;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.price h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.5rem}
+.amount{font-family:"Rye",serif;font-size:3.2rem;line-height:1.1;color:#efe3c4;margin:12px 0 4px}
+.amount small{font-family:Manrope;font-size:1rem;color:var(--mut)}
+.price ul{list-style:none;margin-top:18px}
+.price li{padding:9px 0 9px 28px;border-top:1px solid var(--line);position:relative}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.opt .ic{font-size:1.8rem}
+.opt h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.25rem;margin:8px 0 6px}
+.opt p{color:var(--mut);font-size:.95rem}
+.opt .sd{display:inline-block;margin-top:12px;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{counter-increment:s;padding:24px;border-left:3px solid var(--acc2);background:var(--bg2);border-radius:0 14px 14px 0}
+.step::before{content:counter(s,decimal-leading-zero);font-family:"Rye",serif;font-size:1.8rem;color:var(--acc2)}
+.step h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.2rem;margin:4px 0}
+.step p{color:var(--mut);font-size:.95rem}
+.preview{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.preview .shot{aspect-ratio:16/10;border-radius:16px;border:1px solid var(--line);background:radial-gradient(circle at 70% 35%,#ffb347 0 1.5%,transparent 6%),radial-gradient(circle at 82% 25%,#ffb347 0 1.5%,transparent 6%),radial-gradient(circle at 58% 22%,#ffb347 0 1.5%,transparent 6%),linear-gradient(90deg,#14110e 0 55%,#7a3c28 55%);display:flex;align-items:center;justify-content:center;text-decoration:none;position:relative;overflow:hidden}
+.preview .shot span{font-family:"Rye",serif;font-size:clamp(1.4rem,3vw,2.4rem);color:#efe3c4;background:linear-gradient(160deg,#3f6f66,#22433d);border:3px solid #c9b48a;padding:14px 26px;transform:rotate(-2deg);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.preview ul{list-style:none}
+.preview li{padding:10px 0;border-bottom:1px solid var(--line)}
+.note{margin-top:22px;font-size:.88rem;color:var(--mut)}
+.contact{background:linear-gradient(160deg,#2a2019,#14110e);border-radius:22px;padding:clamp(30px,5vw,56px);text-align:center;border:1px solid var(--line)}
+.contact p{color:var(--mut)}
+.contact .who{font-family:"Caveat",cursive;font-size:2rem;color:#ffe2b0;margin-top:6px}
+.contact .row{justify-content:center}
+footer{padding:40px 0 100px;text-align:center;font-size:.85rem;color:var(--mut)}
+footer a{color:var(--acc)}
+.yt{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;border-radius:999px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:700}
+@media(max-width:760px){.preview{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Oz-Vitrine<small>Sites web pour les commerces de quartier</small></div>
+  <a class="pill pill-w" href="https://wa.me/33603809323?text=Bonjour%20Christophe%2C%20c%27est%20au%20sujet%20du%20site%20du%20Caf%C3%A9%20Plaisance">WhatsApp</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <p class="eyebrow">Proposition pour le Café Plaisance · 203 rue d'Alésia</p>
+  <h1>Un site à l'image <em>de votre salle.</em></h1>
+  <p class="lead">La verrière, les ampoules, le bar, votre logo sur la brique : un site qui donne envie de pousser la porte, lisible sur téléphone, avec la carte, les horaires et un appel en un geste.</p>
+  <div class="row">
+    <a class="pill pill-a" href="v6-verriere.html">Voir la maquette</a>
+    <a class="pill" href="./">Les autres ambiances</a>
+  </div>
+</div></div>
+
+<section><div class="wrap preview">
+  <a class="shot" href="v6-verriere.html" aria-label="Ouvrir la maquette La verrière"><span>Le PLAISANCE</span></a>
+  <div>
+    <p class="eyebrow">Ce que vos clients y trouvent</p>
+    <ul>
+      <li>🍕 La carte : pizzas, burgers, grillades, planches</li>
+      <li>🕡 Ouvert ou fermé en direct, 7 j/7 de 6 h 30 à 2 h</li>
+      <li>🍺 L'happy hour et la bière du mois</li>
+      <li>⚽ Groupes, anniversaires, soirées match</li>
+      <li>📞 Bouton « Appeler » et itinéraire en un clic</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Tarifs</p>
+  <h2>Simple et <em>sans surprise</em></h2>
+  <div class="prices">
+    <div class="price main"><span class="tag">Création</span>
+      <h3>Votre site, prêt à l'emploi</h3>
+      <p class="amount">590 €</p>
+      <ul>
+        <li>La maquette de votre choix, adaptée à vos retours</li>
+        <li>Vos vraies photos, votre carte et vos prix</li>
+        <li>Version téléphone, tablette et ordinateur</li>
+        <li>Carte, horaires, plan d'accès, bouton d'appel</li>
+        <li>Mise en ligne sur votre nom de domaine</li>
+      </ul>
+    </div>
+    <div class="price"><span class="tag">Suivi</span>
+      <h3>On s'occupe de tout</h3>
+      <p class="amount">19 €<small> / mois</small></p>
+      <ul>
+        <li>Hébergement du site</li>
+        <li>Nom de domaine</li>
+        <li>Mise à jour de la carte et des prix</li>
+        <li>Horaires, fermetures, jours fériés</li>
+        <li>La bière du mois sur l'ardoise</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Tarifs indicatifs. Un devis détaillé vous est remis avant tout engagement.</p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">En option</p>
+  <h2>Pour aller <em>plus loin</em></h2>
+  <div class="opts">
+    <div class="opt"><div class="ic">📅</div><h3>Réservation en ligne</h3><p>Vos clients réservent leur table depuis le site, branché sur votre outil de réservation ou sur un formulaire simple.</p><span class="sd">Sur devis</span></div>
+    <div class="opt"><div class="ic">📍</div><h3>Fiche Google optimisée</h3><p>Photos, horaires, description et publications régulières pour mieux ressortir dans Google Maps.</p><span class="sd">Sur devis</span></div>
+    <div class="opt"><div class="ic">📸</div><h3>Posts Instagram</h3><p>Des publications chaque mois : plats, soirées, matchs, nouveautés du bar.</p><span class="sd">Sur devis</span></div>
+    <div class="opt"><div class="ic">🔳</div><h3>QR code carte</h3><p>Votre carte sur les tables via un QR code, toujours à jour avec le site.</p><span class="sd">Sur devis</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Comment ça se passe</p>
+  <h2>Quatre étapes, <em>sans prise de tête</em></h2>
+  <div class="steps">
+    <div class="step"><h3>On se voit au bar</h3><p>Vous choisissez l'ambiance et me dites ce que vous voulez changer.</p></div>
+    <div class="step"><h3>J'adapte</h3><p>Vos photos, votre carte, vos prix, vos textes.</p></div>
+    <div class="step"><h3>Vous validez</h3><p>Vous testez sur votre téléphone avant la mise en ligne.</p></div>
+    <div class="step"><h3>En ligne</h3><p>Le site est publié, je m'occupe ensuite des mises à jour.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="contact">
+    <p class="eyebrow">On en parle ?</p>
+    <p class="who">Christophe Vidal · Oz-Vitrine</p>
+    <p>Habitant du 14e · <a href="tel:+33603809323">06 03 80 93 23</a> · <a href="mailto:ozvitrine@gmail.com">ozvitrine@gmail.com</a></p>
+    <div class="row">
+      <a class="pill pill-w" href="https://wa.me/33603809323?text=Bonjour%20Christophe%2C%20c%27est%20au%20sujet%20du%20site%20du%20Caf%C3%A9%20Plaisance">Écrire sur WhatsApp</a>
+      <a class="pill pill-a" href="tel:+33603809323">Appeler</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <p>Proposition réalisée par <a href="https://ozvitrine.github.io/Oz-Vitrine/">Oz-Vitrine</a> · Maquette non référencée</p>
+  <a class="yt" href="https://www.youtube.com/@OzVitrine">▶ Oz Vitrine sur YouTube</a>
+</footer>
+</body>
+</html>
