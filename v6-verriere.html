@@ -417,7 +417,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const n=W<900?9:16;
     for(let i=0;i<n;i++){const x=W*(.36+.62*(i+.5)/n)+(rnd()-.5)*W*.03;bulbs.push({x,len:H*(.18+rnd()*.32),t:.05+(i/n)*.55+rnd()*.08,ph:rnd()*6.3})}
     for(let i=0;i<(W<900?4:7);i++){plants.push({x:W*(.4+.56*rnd()),len:H*(.12+rnd()*.14),t:.15+rnd()*.5,ph:rnd()*6.3,leaves:Array.from({length:14},()=>({a:rnd(),s:rnd()}))})}
-    const bw=W*.045,bh=H*.03;for(let r=0;r*bh<H;r++)for(let c=-1;c*bw<W*.22;c++)bricks.push({x:W*.8+c*bw+(r%2?bw/2:0),y:r*bh,w:bw-3,h:bh-3,k:rnd()});
+    const bw=W*(W<900?.07:.04),bh=H*.03,bx0=W*(W<900?.5:.6);for(let r=0;r*bh<H;r++)for(let c=0;bx0+c*bw<W;c++)bricks.push({x:bx0+c*bw+(r%2?bw/2:0),y:r*bh,w:bw-3,h:bh-3,k:rnd()});
   };
   function draw(p,t){
     const lit=clamp(p*1.6);
@@ -425,6 +425,17 @@ document.addEventListener("DOMContentLoaded",()=>{
     const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${16+lit*14},${14+lit*8},${12+lit*4})`);g.addColorStop(1,"#0c0a08");cx.fillStyle=g;cx.fillRect(0,0,W,H);
     // mur de briques à droite, éclairé par les ampoules
     bricks.forEach(b=>{cx.fillStyle=`rgba(${120+b.k*30},${48+b.k*14},${30+b.k*8},${.25+.55*lit})`;cx.fillRect(b.x,b.y,b.w,b.h)});
+    // logo peint sur le mur de briques
+    {const lx=W*(W<900?.76:.8),ly=H*(W<900?.27:.48),R=Math.min(W*(W<900?.21:.15),H*.21);
+      cx.save();cx.globalAlpha=.25+.7*lit;cx.strokeStyle=cx.fillStyle="#f2ede2";cx.lineWidth=Math.max(2,R*.025);cx.lineCap="round";
+      [[200,252],[288,340],[150,168],[12,30]].forEach(([s,e])=>{cx.beginPath();cx.arc(lx,ly,R,s*Math.PI/180,e*Math.PI/180);cx.stroke()});
+      cx.textAlign="center";cx.textBaseline="middle";
+      cx.font=`${R*.26}px Rye, Georgia, serif`;cx.fillText("CAFÉ",lx,ly-R*.78);
+      cx.shadowColor="rgba(20,8,4,.75)";cx.shadowOffsetX=Math.max(1,R*.012);cx.shadowOffsetY=Math.max(2,R*.02);cx.shadowBlur=0;
+      {const f1=`${R*.5}px Rye, Georgia, serif`,f2=`${R*.34}px Rye, Georgia, serif`;cx.font=f1;const w1=cx.measureText("Le ").width;cx.font=f2;const w2=cx.measureText("PLAISANCE").width,sc=Math.min(1,R*2.25/(w1+w2));
+      cx.save();cx.translate(lx-(w1+w2)*sc/2,ly+R*.02);cx.scale(sc,sc);cx.textAlign="left";cx.font=f1;cx.fillText("Le ",0,-R*.03);cx.font=f2;cx.fillText("PLAISANCE",w1,0);cx.restore()}
+      cx.save();cx.translate(lx+R*.08,ly+R*.55);cx.rotate(-.1);cx.font=`${R*.55}px Caveat, cursive`;cx.fillText("Bistro",0,0);cx.restore();
+      cx.restore()}
     // verrière : poutres noires
     cx.strokeStyle="rgba(0,0,0,.85)";cx.lineWidth=Math.max(6,W*.007);
     for(let i=0;i<9;i++){const x=W*(.3+i*.09);cx.beginPath();cx.moveTo(x,0);cx.lineTo(W*.55+(x-W*.55)*1.6,H*.28);cx.stroke()}
